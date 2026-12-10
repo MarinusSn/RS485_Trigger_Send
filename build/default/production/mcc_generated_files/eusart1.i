@@ -13351,28 +13351,28 @@ void EUSART1_SetRxInterruptHandler(void (* interruptHandler)(void));
 # 50 "mcc_generated_files/eusart1.c" 2
 
 # 1 "mcc_generated_files/tmr0.h" 1
-# 64 "mcc_generated_files/tmr0.h"
+# 67 "mcc_generated_files/tmr0.h"
 extern volatile uint16_t Timeout_Count;
 extern volatile uint8_t Timeout_Flag;
-# 111 "mcc_generated_files/tmr0.h"
+# 114 "mcc_generated_files/tmr0.h"
 void TMR0_Initialize(void);
-# 140 "mcc_generated_files/tmr0.h"
+# 143 "mcc_generated_files/tmr0.h"
 void TMR0_StartTimer(void);
-# 172 "mcc_generated_files/tmr0.h"
+# 175 "mcc_generated_files/tmr0.h"
 void TMR0_StopTimer(void);
-# 208 "mcc_generated_files/tmr0.h"
+# 211 "mcc_generated_files/tmr0.h"
 uint16_t TMR0_ReadTimer(void);
-# 247 "mcc_generated_files/tmr0.h"
+# 250 "mcc_generated_files/tmr0.h"
 void TMR0_WriteTimer(uint16_t timerVal);
-# 283 "mcc_generated_files/tmr0.h"
+# 286 "mcc_generated_files/tmr0.h"
 void TMR0_Reload(void);
-# 301 "mcc_generated_files/tmr0.h"
+# 304 "mcc_generated_files/tmr0.h"
 void TMR0_ISR(void);
-# 320 "mcc_generated_files/tmr0.h"
+# 323 "mcc_generated_files/tmr0.h"
  void TMR0_SetInterruptHandler(void (* InterruptHandler)(void));
-# 338 "mcc_generated_files/tmr0.h"
+# 341 "mcc_generated_files/tmr0.h"
 extern void (*TMR0_InterruptHandler)(void);
-# 356 "mcc_generated_files/tmr0.h"
+# 359 "mcc_generated_files/tmr0.h"
 void TMR0_DefaultInterruptHandler(void);
 # 51 "mcc_generated_files/eusart1.c" 2
 
@@ -13539,24 +13539,24 @@ char *tempnam(const char *, const char *);
 
 
 
-enum{
-    BTN_INPUT_STATE,
-    WAIT_FOR_REPLY_STATE,
-    REPLY_RECEIVED_STATE,
+typedef enum{
+    IDLE_STATE,
+    WAIT_FOR_ACK_STATE,
+    WAIT_FOR_CAPTURE_STATE,
     CONFIRM_RECEIVED_STATE,
-    TIMEOUT_STATE,
-    LED_WAIT_STATE
-};
+    ACK_TIMEOUT_STATE,
+    CAPTURE_SUCCESS_STATE,
+    CAPTURE_TIMEOUT_STATE,
+    CAPTURE_MISSING_STATE
+}MachineState ;
 
 extern uint8_t STATE_MACHINE;
 
 
-void send_start_message(void);
+void send_rs485_message(MachineState state);
 void start_timeout(uint16_t ms);
 void stop_timeout(void);
-void handle_input_leds(void);
-void handle_reply_leds(void);
-void handle_timeout_leds(void);
+void Update_Display(MachineState state);
 # 52 "mcc_generated_files/eusart1.c" 2
 # 65 "mcc_generated_files/eusart1.c"
 volatile uint8_t eusart1RxHead = 0;
@@ -13698,13 +13698,35 @@ void EUSART1_Receive_ISR(void)
 void EUSART1_RxDataHandler(void){
     uint8_t byte = RC1REG;
 
-    if (byte == 0xEE)
-    {
-        reply_received = 1;
+    switch (STATE_MACHINE){
+        case WAIT_FOR_ACK_STATE:
+            if (byte == 0x0B)
+            {
+                reply_received = byte;
+                TMR0_StopTimer();
+                Timeout_Count = 0;
+                Timeout_Flag = 0;
+            }
+        break;
+        case WAIT_FOR_CAPTURE_STATE:
+            if (byte == 0x0C)
+            {
+                reply_received = byte;
+                TMR0_StopTimer();
+                Timeout_Count = 0;
+                Timeout_Flag = 0;
+            }
+            if (byte == 0x1C)
+            {
+                reply_received = byte;
+                TMR0_StopTimer();
+                Timeout_Count = 0;
+                Timeout_Flag = 0;
+            }
+        break;
+        default:
+        break;
 
-        TMR0_StopTimer();
-        Timeout_Count = 0;
-        Timeout_Flag = 0;
     }
 }
 

@@ -57,8 +57,11 @@
 #define Timeout_10ms    1
 #define Timeout_20ms    2
 #define Timeout_100ms   10
+#define Timeout_200ms   20
+#define Timeout_1s      100
 #define Timeout_2s      200
 #define Timeout_4s      400
+#define Timeout_5s      500
 
 
 extern volatile uint16_t Timeout_Count;

@@ -73,51 +73,106 @@ void main(void)
     {
         switch (STATE_MACHINE)
         {
-            case BTN_INPUT_STATE:
-                handle_input_leds();
+            case IDLE_STATE:
+                Update_Display(IDLE_STATE);
                 if (START_BUTTON_GetValue())
                 {
-                    send_start_message();
-                    STATE_MACHINE = WAIT_FOR_REPLY_STATE;
+                    send_rs485_message(IDLE_STATE);
+                    start_timeout(Timeout_1s); 
+                    STATE_MACHINE = WAIT_FOR_ACK_STATE;
                 }
                 break;
-
-            case WAIT_FOR_REPLY_STATE:
                 
-                if (reply_received)
+            case WAIT_FOR_ACK_STATE:
+                Update_Display(WAIT_FOR_ACK_STATE);
+                if (reply_received == 0x0B)
                 {
-                    STATE_MACHINE = REPLY_RECEIVED_STATE;
                     reply_received = 0;
+                    start_timeout(Timeout_5s); 
+                    STATE_MACHINE = WAIT_FOR_CAPTURE_STATE;
                 }
                 else if (Timeout_Flag)
                 {
-                    STATE_MACHINE = TIMEOUT_STATE;
                     Timeout_Flag = 0;
+                    STATE_MACHINE = ACK_TIMEOUT_STATE;
                 }
                 break;
 
-            case REPLY_RECEIVED_STATE:
-                handle_reply_leds();
-                start_timeout(Timeout_2s);     // Start LED timer ONCE
-                STATE_MACHINE = LED_WAIT_STATE;    
-                break;
-
-            case TIMEOUT_STATE:
-                handle_timeout_leds();
-                start_timeout(Timeout_2s);     // Start LED timer ONCE
-                STATE_MACHINE = LED_WAIT_STATE;
-                break;
-                
-            case LED_WAIT_STATE:
-                if (Timeout_Flag)
+            case WAIT_FOR_CAPTURE_STATE:
+                Update_Display(WAIT_FOR_CAPTURE_STATE);
+                if (reply_received == 0x0C)
+                {
+                    reply_received = 0; 
+                    STATE_MACHINE = CAPTURE_SUCCESS_STATE;
+                    stop_timeout();
+                }
+                else if (reply_received == 0x1C)
+                {
+                    reply_received = 0; 
+                    STATE_MACHINE = CAPTURE_TIMEOUT_STATE;
+                    stop_timeout();
+                }
+                else if (Timeout_Flag)
                 {
                     Timeout_Flag = 0;
-                    STATE_MACHINE = BTN_INPUT_STATE;
+                    STATE_MACHINE = CAPTURE_MISSING_STATE;                 
+                }  
+                break;
+
+            case ACK_TIMEOUT_STATE:
+                Update_Display(ACK_TIMEOUT_STATE);
+                if (START_BUTTON_GetValue())
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(Timeout_200ms);       // Prevent Start Trigger
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(START_BUTTON_GetValue());     // Release BTN
+                    STATE_MACHINE = IDLE_STATE;
+                }
+                break;
+                
+            case CAPTURE_SUCCESS_STATE:
+                Update_Display(CAPTURE_SUCCESS_STATE);
+                if (START_BUTTON_GetValue())
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(Timeout_200ms);       // Prevent Start Trigger
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(START_BUTTON_GetValue());     // Release BTN
+                    STATE_MACHINE = IDLE_STATE;
+                }
+                break;
+                
+            case CAPTURE_TIMEOUT_STATE:
+                Update_Display(CAPTURE_TIMEOUT_STATE);
+                if (START_BUTTON_GetValue())
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(Timeout_200ms);       // Prevent Start Trigger
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(START_BUTTON_GetValue());     // Release BTN
+                    STATE_MACHINE = IDLE_STATE;
+                }
+                break;
+           
+            case CAPTURE_MISSING_STATE:
+                Update_Display(CAPTURE_MISSING_STATE);
+                if (START_BUTTON_GetValue())
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(Timeout_200ms);       // Prevent Start Trigger
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(START_BUTTON_GetValue());     // Release BTN
+                    STATE_MACHINE = IDLE_STATE;
                 }
                 break;
 
             default:
-                STATE_MACHINE = BTN_INPUT_STATE;
+                STATE_MACHINE = IDLE_STATE;
                 break;
         }
 

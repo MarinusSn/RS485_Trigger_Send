@@ -26,24 +26,24 @@
 
 #endif
 
-enum{
-    BTN_INPUT_STATE,
-    WAIT_FOR_REPLY_STATE,
-    REPLY_RECEIVED_STATE,
+typedef enum{
+    IDLE_STATE,
+    WAIT_FOR_ACK_STATE,
+    WAIT_FOR_CAPTURE_STATE,
     CONFIRM_RECEIVED_STATE,
-    TIMEOUT_STATE,
-    LED_WAIT_STATE
-};
+    ACK_TIMEOUT_STATE,
+    CAPTURE_SUCCESS_STATE,
+    CAPTURE_TIMEOUT_STATE,
+    CAPTURE_MISSING_STATE
+}MachineState ;
  
 extern uint8_t STATE_MACHINE;
         
             
-void send_start_message(void);
+void send_rs485_message(MachineState state);
 void start_timeout(uint16_t ms);
 void stop_timeout(void);
-void handle_input_leds(void);
-void handle_reply_leds(void);
-void handle_timeout_leds(void);
+void Update_Display(MachineState state);
         
 
 

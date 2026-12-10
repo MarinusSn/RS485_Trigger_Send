@@ -23,6 +23,7 @@
                    projectFiles="true">
       <itemPath>Makefile</itemPath>
       <itemPath>Test.mc3</itemPath>
+      <itemPath>README_VERSION.md</itemPath>
     </logicalFolder>
     <logicalFolder name="LinkerScript"
                    displayName="Linker Files"
@@ -48,9 +49,7 @@
     </logicalFolder>
   </logicalFolder>
   <sourceRootList>
-    <Elem>MAX485</Elem>
-    <Elem>Callback</Elem>
-    <Elem>Support</Elem>
+    <Elem>.</Elem>
   </sourceRootList>
   <projectmakefile>Makefile</projectmakefile>
   <confs>

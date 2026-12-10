@@ -85,125 +85,125 @@
 #define DE_RE_SetAnalogMode()      do { ANSELAbits.ANSA6 = 1; } while(0)
 #define DE_RE_SetDigitalMode()     do { ANSELAbits.ANSA6 = 0; } while(0)
 
-// get/set RED_A aliases
-#define RED_A_TRIS                 TRISCbits.TRISC0
-#define RED_A_LAT                  LATCbits.LATC0
-#define RED_A_PORT                 PORTCbits.RC0
-#define RED_A_WPU                  WPUCbits.WPUC0
-#define RED_A_OD                   ODCONCbits.ODCC0
-#define RED_A_ANS                  ANSELCbits.ANSC0
-#define RED_A_SetHigh()            do { LATCbits.LATC0 = 1; } while(0)
-#define RED_A_SetLow()             do { LATCbits.LATC0 = 0; } while(0)
-#define RED_A_Toggle()             do { LATCbits.LATC0 = ~LATCbits.LATC0; } while(0)
-#define RED_A_GetValue()           PORTCbits.RC0
-#define RED_A_SetDigitalInput()    do { TRISCbits.TRISC0 = 1; } while(0)
-#define RED_A_SetDigitalOutput()   do { TRISCbits.TRISC0 = 0; } while(0)
-#define RED_A_SetPullup()          do { WPUCbits.WPUC0 = 1; } while(0)
-#define RED_A_ResetPullup()        do { WPUCbits.WPUC0 = 0; } while(0)
-#define RED_A_SetPushPull()        do { ODCONCbits.ODCC0 = 0; } while(0)
-#define RED_A_SetOpenDrain()       do { ODCONCbits.ODCC0 = 1; } while(0)
-#define RED_A_SetAnalogMode()      do { ANSELCbits.ANSC0 = 1; } while(0)
-#define RED_A_SetDigitalMode()     do { ANSELCbits.ANSC0 = 0; } while(0)
-
-// get/set RED_B aliases
-#define RED_B_TRIS                 TRISCbits.TRISC1
-#define RED_B_LAT                  LATCbits.LATC1
-#define RED_B_PORT                 PORTCbits.RC1
-#define RED_B_WPU                  WPUCbits.WPUC1
-#define RED_B_OD                   ODCONCbits.ODCC1
-#define RED_B_ANS                  ANSELCbits.ANSC1
-#define RED_B_SetHigh()            do { LATCbits.LATC1 = 1; } while(0)
-#define RED_B_SetLow()             do { LATCbits.LATC1 = 0; } while(0)
-#define RED_B_Toggle()             do { LATCbits.LATC1 = ~LATCbits.LATC1; } while(0)
-#define RED_B_GetValue()           PORTCbits.RC1
-#define RED_B_SetDigitalInput()    do { TRISCbits.TRISC1 = 1; } while(0)
-#define RED_B_SetDigitalOutput()   do { TRISCbits.TRISC1 = 0; } while(0)
-#define RED_B_SetPullup()          do { WPUCbits.WPUC1 = 1; } while(0)
-#define RED_B_ResetPullup()        do { WPUCbits.WPUC1 = 0; } while(0)
-#define RED_B_SetPushPull()        do { ODCONCbits.ODCC1 = 0; } while(0)
-#define RED_B_SetOpenDrain()       do { ODCONCbits.ODCC1 = 1; } while(0)
-#define RED_B_SetAnalogMode()      do { ANSELCbits.ANSC1 = 1; } while(0)
-#define RED_B_SetDigitalMode()     do { ANSELCbits.ANSC1 = 0; } while(0)
+// get/set RED_G aliases
+#define RED_G_TRIS                 TRISCbits.TRISC0
+#define RED_G_LAT                  LATCbits.LATC0
+#define RED_G_PORT                 PORTCbits.RC0
+#define RED_G_WPU                  WPUCbits.WPUC0
+#define RED_G_OD                   ODCONCbits.ODCC0
+#define RED_G_ANS                  ANSELCbits.ANSC0
+#define RED_G_SetHigh()            do { LATCbits.LATC0 = 1; } while(0)
+#define RED_G_SetLow()             do { LATCbits.LATC0 = 0; } while(0)
+#define RED_G_Toggle()             do { LATCbits.LATC0 = ~LATCbits.LATC0; } while(0)
+#define RED_G_GetValue()           PORTCbits.RC0
+#define RED_G_SetDigitalInput()    do { TRISCbits.TRISC0 = 1; } while(0)
+#define RED_G_SetDigitalOutput()   do { TRISCbits.TRISC0 = 0; } while(0)
+#define RED_G_SetPullup()          do { WPUCbits.WPUC0 = 1; } while(0)
+#define RED_G_ResetPullup()        do { WPUCbits.WPUC0 = 0; } while(0)
+#define RED_G_SetPushPull()        do { ODCONCbits.ODCC0 = 0; } while(0)
+#define RED_G_SetOpenDrain()       do { ODCONCbits.ODCC0 = 1; } while(0)
+#define RED_G_SetAnalogMode()      do { ANSELCbits.ANSC0 = 1; } while(0)
+#define RED_G_SetDigitalMode()     do { ANSELCbits.ANSC0 = 0; } while(0)
 
 // get/set RED_C aliases
-#define RED_C_TRIS                 TRISCbits.TRISC2
-#define RED_C_LAT                  LATCbits.LATC2
-#define RED_C_PORT                 PORTCbits.RC2
-#define RED_C_WPU                  WPUCbits.WPUC2
-#define RED_C_OD                   ODCONCbits.ODCC2
-#define RED_C_ANS                  ANSELCbits.ANSC2
-#define RED_C_SetHigh()            do { LATCbits.LATC2 = 1; } while(0)
-#define RED_C_SetLow()             do { LATCbits.LATC2 = 0; } while(0)
-#define RED_C_Toggle()             do { LATCbits.LATC2 = ~LATCbits.LATC2; } while(0)
-#define RED_C_GetValue()           PORTCbits.RC2
-#define RED_C_SetDigitalInput()    do { TRISCbits.TRISC2 = 1; } while(0)
-#define RED_C_SetDigitalOutput()   do { TRISCbits.TRISC2 = 0; } while(0)
-#define RED_C_SetPullup()          do { WPUCbits.WPUC2 = 1; } while(0)
-#define RED_C_ResetPullup()        do { WPUCbits.WPUC2 = 0; } while(0)
-#define RED_C_SetPushPull()        do { ODCONCbits.ODCC2 = 0; } while(0)
-#define RED_C_SetOpenDrain()       do { ODCONCbits.ODCC2 = 1; } while(0)
-#define RED_C_SetAnalogMode()      do { ANSELCbits.ANSC2 = 1; } while(0)
-#define RED_C_SetDigitalMode()     do { ANSELCbits.ANSC2 = 0; } while(0)
+#define RED_C_TRIS                 TRISCbits.TRISC1
+#define RED_C_LAT                  LATCbits.LATC1
+#define RED_C_PORT                 PORTCbits.RC1
+#define RED_C_WPU                  WPUCbits.WPUC1
+#define RED_C_OD                   ODCONCbits.ODCC1
+#define RED_C_ANS                  ANSELCbits.ANSC1
+#define RED_C_SetHigh()            do { LATCbits.LATC1 = 1; } while(0)
+#define RED_C_SetLow()             do { LATCbits.LATC1 = 0; } while(0)
+#define RED_C_Toggle()             do { LATCbits.LATC1 = ~LATCbits.LATC1; } while(0)
+#define RED_C_GetValue()           PORTCbits.RC1
+#define RED_C_SetDigitalInput()    do { TRISCbits.TRISC1 = 1; } while(0)
+#define RED_C_SetDigitalOutput()   do { TRISCbits.TRISC1 = 0; } while(0)
+#define RED_C_SetPullup()          do { WPUCbits.WPUC1 = 1; } while(0)
+#define RED_C_ResetPullup()        do { WPUCbits.WPUC1 = 0; } while(0)
+#define RED_C_SetPushPull()        do { ODCONCbits.ODCC1 = 0; } while(0)
+#define RED_C_SetOpenDrain()       do { ODCONCbits.ODCC1 = 1; } while(0)
+#define RED_C_SetAnalogMode()      do { ANSELCbits.ANSC1 = 1; } while(0)
+#define RED_C_SetDigitalMode()     do { ANSELCbits.ANSC1 = 0; } while(0)
 
 // get/set RED_D aliases
-#define RED_D_TRIS                 TRISCbits.TRISC3
-#define RED_D_LAT                  LATCbits.LATC3
-#define RED_D_PORT                 PORTCbits.RC3
-#define RED_D_WPU                  WPUCbits.WPUC3
-#define RED_D_OD                   ODCONCbits.ODCC3
-#define RED_D_ANS                  ANSELCbits.ANSC3
-#define RED_D_SetHigh()            do { LATCbits.LATC3 = 1; } while(0)
-#define RED_D_SetLow()             do { LATCbits.LATC3 = 0; } while(0)
-#define RED_D_Toggle()             do { LATCbits.LATC3 = ~LATCbits.LATC3; } while(0)
-#define RED_D_GetValue()           PORTCbits.RC3
-#define RED_D_SetDigitalInput()    do { TRISCbits.TRISC3 = 1; } while(0)
-#define RED_D_SetDigitalOutput()   do { TRISCbits.TRISC3 = 0; } while(0)
-#define RED_D_SetPullup()          do { WPUCbits.WPUC3 = 1; } while(0)
-#define RED_D_ResetPullup()        do { WPUCbits.WPUC3 = 0; } while(0)
-#define RED_D_SetPushPull()        do { ODCONCbits.ODCC3 = 0; } while(0)
-#define RED_D_SetOpenDrain()       do { ODCONCbits.ODCC3 = 1; } while(0)
-#define RED_D_SetAnalogMode()      do { ANSELCbits.ANSC3 = 1; } while(0)
-#define RED_D_SetDigitalMode()     do { ANSELCbits.ANSC3 = 0; } while(0)
+#define RED_D_TRIS                 TRISCbits.TRISC2
+#define RED_D_LAT                  LATCbits.LATC2
+#define RED_D_PORT                 PORTCbits.RC2
+#define RED_D_WPU                  WPUCbits.WPUC2
+#define RED_D_OD                   ODCONCbits.ODCC2
+#define RED_D_ANS                  ANSELCbits.ANSC2
+#define RED_D_SetHigh()            do { LATCbits.LATC2 = 1; } while(0)
+#define RED_D_SetLow()             do { LATCbits.LATC2 = 0; } while(0)
+#define RED_D_Toggle()             do { LATCbits.LATC2 = ~LATCbits.LATC2; } while(0)
+#define RED_D_GetValue()           PORTCbits.RC2
+#define RED_D_SetDigitalInput()    do { TRISCbits.TRISC2 = 1; } while(0)
+#define RED_D_SetDigitalOutput()   do { TRISCbits.TRISC2 = 0; } while(0)
+#define RED_D_SetPullup()          do { WPUCbits.WPUC2 = 1; } while(0)
+#define RED_D_ResetPullup()        do { WPUCbits.WPUC2 = 0; } while(0)
+#define RED_D_SetPushPull()        do { ODCONCbits.ODCC2 = 0; } while(0)
+#define RED_D_SetOpenDrain()       do { ODCONCbits.ODCC2 = 1; } while(0)
+#define RED_D_SetAnalogMode()      do { ANSELCbits.ANSC2 = 1; } while(0)
+#define RED_D_SetDigitalMode()     do { ANSELCbits.ANSC2 = 0; } while(0)
 
 // get/set RED_E aliases
-#define RED_E_TRIS                 TRISCbits.TRISC4
-#define RED_E_LAT                  LATCbits.LATC4
-#define RED_E_PORT                 PORTCbits.RC4
-#define RED_E_WPU                  WPUCbits.WPUC4
-#define RED_E_OD                   ODCONCbits.ODCC4
-#define RED_E_ANS                  ANSELCbits.ANSC4
-#define RED_E_SetHigh()            do { LATCbits.LATC4 = 1; } while(0)
-#define RED_E_SetLow()             do { LATCbits.LATC4 = 0; } while(0)
-#define RED_E_Toggle()             do { LATCbits.LATC4 = ~LATCbits.LATC4; } while(0)
-#define RED_E_GetValue()           PORTCbits.RC4
-#define RED_E_SetDigitalInput()    do { TRISCbits.TRISC4 = 1; } while(0)
-#define RED_E_SetDigitalOutput()   do { TRISCbits.TRISC4 = 0; } while(0)
-#define RED_E_SetPullup()          do { WPUCbits.WPUC4 = 1; } while(0)
-#define RED_E_ResetPullup()        do { WPUCbits.WPUC4 = 0; } while(0)
-#define RED_E_SetPushPull()        do { ODCONCbits.ODCC4 = 0; } while(0)
-#define RED_E_SetOpenDrain()       do { ODCONCbits.ODCC4 = 1; } while(0)
-#define RED_E_SetAnalogMode()      do { ANSELCbits.ANSC4 = 1; } while(0)
-#define RED_E_SetDigitalMode()     do { ANSELCbits.ANSC4 = 0; } while(0)
+#define RED_E_TRIS                 TRISCbits.TRISC3
+#define RED_E_LAT                  LATCbits.LATC3
+#define RED_E_PORT                 PORTCbits.RC3
+#define RED_E_WPU                  WPUCbits.WPUC3
+#define RED_E_OD                   ODCONCbits.ODCC3
+#define RED_E_ANS                  ANSELCbits.ANSC3
+#define RED_E_SetHigh()            do { LATCbits.LATC3 = 1; } while(0)
+#define RED_E_SetLow()             do { LATCbits.LATC3 = 0; } while(0)
+#define RED_E_Toggle()             do { LATCbits.LATC3 = ~LATCbits.LATC3; } while(0)
+#define RED_E_GetValue()           PORTCbits.RC3
+#define RED_E_SetDigitalInput()    do { TRISCbits.TRISC3 = 1; } while(0)
+#define RED_E_SetDigitalOutput()   do { TRISCbits.TRISC3 = 0; } while(0)
+#define RED_E_SetPullup()          do { WPUCbits.WPUC3 = 1; } while(0)
+#define RED_E_ResetPullup()        do { WPUCbits.WPUC3 = 0; } while(0)
+#define RED_E_SetPushPull()        do { ODCONCbits.ODCC3 = 0; } while(0)
+#define RED_E_SetOpenDrain()       do { ODCONCbits.ODCC3 = 1; } while(0)
+#define RED_E_SetAnalogMode()      do { ANSELCbits.ANSC3 = 1; } while(0)
+#define RED_E_SetDigitalMode()     do { ANSELCbits.ANSC3 = 0; } while(0)
 
-// get/set RED_F aliases
-#define RED_F_TRIS                 TRISCbits.TRISC5
-#define RED_F_LAT                  LATCbits.LATC5
-#define RED_F_PORT                 PORTCbits.RC5
-#define RED_F_WPU                  WPUCbits.WPUC5
-#define RED_F_OD                   ODCONCbits.ODCC5
-#define RED_F_ANS                  ANSELCbits.ANSC5
-#define RED_F_SetHigh()            do { LATCbits.LATC5 = 1; } while(0)
-#define RED_F_SetLow()             do { LATCbits.LATC5 = 0; } while(0)
-#define RED_F_Toggle()             do { LATCbits.LATC5 = ~LATCbits.LATC5; } while(0)
-#define RED_F_GetValue()           PORTCbits.RC5
-#define RED_F_SetDigitalInput()    do { TRISCbits.TRISC5 = 1; } while(0)
-#define RED_F_SetDigitalOutput()   do { TRISCbits.TRISC5 = 0; } while(0)
-#define RED_F_SetPullup()          do { WPUCbits.WPUC5 = 1; } while(0)
-#define RED_F_ResetPullup()        do { WPUCbits.WPUC5 = 0; } while(0)
-#define RED_F_SetPushPull()        do { ODCONCbits.ODCC5 = 0; } while(0)
-#define RED_F_SetOpenDrain()       do { ODCONCbits.ODCC5 = 1; } while(0)
-#define RED_F_SetAnalogMode()      do { ANSELCbits.ANSC5 = 1; } while(0)
-#define RED_F_SetDigitalMode()     do { ANSELCbits.ANSC5 = 0; } while(0)
+// get/set RED_A aliases
+#define RED_A_TRIS                 TRISCbits.TRISC4
+#define RED_A_LAT                  LATCbits.LATC4
+#define RED_A_PORT                 PORTCbits.RC4
+#define RED_A_WPU                  WPUCbits.WPUC4
+#define RED_A_OD                   ODCONCbits.ODCC4
+#define RED_A_ANS                  ANSELCbits.ANSC4
+#define RED_A_SetHigh()            do { LATCbits.LATC4 = 1; } while(0)
+#define RED_A_SetLow()             do { LATCbits.LATC4 = 0; } while(0)
+#define RED_A_Toggle()             do { LATCbits.LATC4 = ~LATCbits.LATC4; } while(0)
+#define RED_A_GetValue()           PORTCbits.RC4
+#define RED_A_SetDigitalInput()    do { TRISCbits.TRISC4 = 1; } while(0)
+#define RED_A_SetDigitalOutput()   do { TRISCbits.TRISC4 = 0; } while(0)
+#define RED_A_SetPullup()          do { WPUCbits.WPUC4 = 1; } while(0)
+#define RED_A_ResetPullup()        do { WPUCbits.WPUC4 = 0; } while(0)
+#define RED_A_SetPushPull()        do { ODCONCbits.ODCC4 = 0; } while(0)
+#define RED_A_SetOpenDrain()       do { ODCONCbits.ODCC4 = 1; } while(0)
+#define RED_A_SetAnalogMode()      do { ANSELCbits.ANSC4 = 1; } while(0)
+#define RED_A_SetDigitalMode()     do { ANSELCbits.ANSC4 = 0; } while(0)
+
+// get/set RED_B aliases
+#define RED_B_TRIS                 TRISCbits.TRISC5
+#define RED_B_LAT                  LATCbits.LATC5
+#define RED_B_PORT                 PORTCbits.RC5
+#define RED_B_WPU                  WPUCbits.WPUC5
+#define RED_B_OD                   ODCONCbits.ODCC5
+#define RED_B_ANS                  ANSELCbits.ANSC5
+#define RED_B_SetHigh()            do { LATCbits.LATC5 = 1; } while(0)
+#define RED_B_SetLow()             do { LATCbits.LATC5 = 0; } while(0)
+#define RED_B_Toggle()             do { LATCbits.LATC5 = ~LATCbits.LATC5; } while(0)
+#define RED_B_GetValue()           PORTCbits.RC5
+#define RED_B_SetDigitalInput()    do { TRISCbits.TRISC5 = 1; } while(0)
+#define RED_B_SetDigitalOutput()   do { TRISCbits.TRISC5 = 0; } while(0)
+#define RED_B_SetPullup()          do { WPUCbits.WPUC5 = 1; } while(0)
+#define RED_B_ResetPullup()        do { WPUCbits.WPUC5 = 0; } while(0)
+#define RED_B_SetPushPull()        do { ODCONCbits.ODCC5 = 0; } while(0)
+#define RED_B_SetOpenDrain()       do { ODCONCbits.ODCC5 = 1; } while(0)
+#define RED_B_SetAnalogMode()      do { ANSELCbits.ANSC5 = 1; } while(0)
+#define RED_B_SetDigitalMode()     do { ANSELCbits.ANSC5 = 0; } while(0)
 
 // get/set RC6 procedures
 #define RC6_SetHigh()            do { LATCbits.LATC6 = 1; } while(0)
@@ -249,25 +249,25 @@
 #define DIGIT_SetAnalogMode()      do { ANSELDbits.ANSD0 = 1; } while(0)
 #define DIGIT_SetDigitalMode()     do { ANSELDbits.ANSD0 = 0; } while(0)
 
-// get/set RED_G aliases
-#define RED_G_TRIS                 TRISDbits.TRISD3
-#define RED_G_LAT                  LATDbits.LATD3
-#define RED_G_PORT                 PORTDbits.RD3
-#define RED_G_WPU                  WPUDbits.WPUD3
-#define RED_G_OD                   ODCONDbits.ODCD3
-#define RED_G_ANS                  ANSELDbits.ANSD3
-#define RED_G_SetHigh()            do { LATDbits.LATD3 = 1; } while(0)
-#define RED_G_SetLow()             do { LATDbits.LATD3 = 0; } while(0)
-#define RED_G_Toggle()             do { LATDbits.LATD3 = ~LATDbits.LATD3; } while(0)
-#define RED_G_GetValue()           PORTDbits.RD3
-#define RED_G_SetDigitalInput()    do { TRISDbits.TRISD3 = 1; } while(0)
-#define RED_G_SetDigitalOutput()   do { TRISDbits.TRISD3 = 0; } while(0)
-#define RED_G_SetPullup()          do { WPUDbits.WPUD3 = 1; } while(0)
-#define RED_G_ResetPullup()        do { WPUDbits.WPUD3 = 0; } while(0)
-#define RED_G_SetPushPull()        do { ODCONDbits.ODCD3 = 0; } while(0)
-#define RED_G_SetOpenDrain()       do { ODCONDbits.ODCD3 = 1; } while(0)
-#define RED_G_SetAnalogMode()      do { ANSELDbits.ANSD3 = 1; } while(0)
-#define RED_G_SetDigitalMode()     do { ANSELDbits.ANSD3 = 0; } while(0)
+// get/set RED_F aliases
+#define RED_F_TRIS                 TRISDbits.TRISD3
+#define RED_F_LAT                  LATDbits.LATD3
+#define RED_F_PORT                 PORTDbits.RD3
+#define RED_F_WPU                  WPUDbits.WPUD3
+#define RED_F_OD                   ODCONDbits.ODCD3
+#define RED_F_ANS                  ANSELDbits.ANSD3
+#define RED_F_SetHigh()            do { LATDbits.LATD3 = 1; } while(0)
+#define RED_F_SetLow()             do { LATDbits.LATD3 = 0; } while(0)
+#define RED_F_Toggle()             do { LATDbits.LATD3 = ~LATDbits.LATD3; } while(0)
+#define RED_F_GetValue()           PORTDbits.RD3
+#define RED_F_SetDigitalInput()    do { TRISDbits.TRISD3 = 1; } while(0)
+#define RED_F_SetDigitalOutput()   do { TRISDbits.TRISD3 = 0; } while(0)
+#define RED_F_SetPullup()          do { WPUDbits.WPUD3 = 1; } while(0)
+#define RED_F_ResetPullup()        do { WPUDbits.WPUD3 = 0; } while(0)
+#define RED_F_SetPushPull()        do { ODCONDbits.ODCD3 = 0; } while(0)
+#define RED_F_SetOpenDrain()       do { ODCONDbits.ODCD3 = 1; } while(0)
+#define RED_F_SetAnalogMode()      do { ANSELDbits.ANSD3 = 1; } while(0)
+#define RED_F_SetDigitalMode()     do { ANSELDbits.ANSD3 = 0; } while(0)
 
 // get/set START_BUTTON aliases
 #define START_BUTTON_TRIS                 TRISEbits.TRISE1

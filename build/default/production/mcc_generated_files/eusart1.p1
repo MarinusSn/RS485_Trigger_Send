@@ -7,10 +7,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;mcc_generated_files/eusart1.h: 75: typedef union {
 [u S1022 `S1023 1 `uc 1 ]
 [n S1022 . . status ]
-[v F8142 `(v ~T0 @X0 0 tf ]
-[v F8144 `(v ~T0 @X0 0 tf ]
-[v F8146 `(v ~T0 @X0 0 tf ]
-[v F8148 `(v ~T0 @X0 0 tf ]
+[v F8145 `(v ~T0 @X0 0 tf ]
+[v F8147 `(v ~T0 @X0 0 tf ]
+[v F8149 `(v ~T0 @X0 0 tf ]
+[v F8151 `(v ~T0 @X0 0 tf ]
 "9684 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 9684:     struct {
 [s S452 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -107,23 +107,30 @@ Version 4.0 HI-TECH Software Intermediate Code
 "1634 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 1634: extern volatile unsigned char RC1REG __attribute__((address(0x119)));
 [v _RC1REG `Vuc ~T0 @X0 0 e@281 ]
-"172 mcc_generated_files/tmr0.h
-[; ;mcc_generated_files/tmr0.h: 172: void TMR0_StopTimer(void);
+"175 mcc_generated_files/tmr0.h
+[; ;mcc_generated_files/tmr0.h: 175: void TMR0_StopTimer(void);
 [v _TMR0_StopTimer `(v ~T0 @X0 0 ef ]
-"64
-[; ;mcc_generated_files/tmr0.h: 64: extern volatile uint16_t Timeout_Count;
+"67
+[; ;mcc_generated_files/tmr0.h: 67: extern volatile uint16_t Timeout_Count;
 [v _Timeout_Count `Vus ~T0 @X0 0 e ]
-"65
-[; ;mcc_generated_files/tmr0.h: 65: extern volatile uint8_t Timeout_Flag;
+"68
+[; ;mcc_generated_files/tmr0.h: 68: extern volatile uint8_t Timeout_Flag;
 [v _Timeout_Flag `Vuc ~T0 @X0 0 e ]
-[v F8172 `(v ~T0 @X0 0 tf ]
-[v F8174 `(v ~T0 @X0 0 tf ]
+"40 mcc_generated_files/../Support/Support.h
+[; ;mcc_generated_files/../Support/Support.h: 40: extern uint8_t STATE_MACHINE;
+[v _STATE_MACHINE `uc ~T0 @X0 0 e ]
+"233 mcc_generated_files/eusart1.c
+[; ;mcc_generated_files/eusart1.c: 233:     }
+[c E8119 0 1 2 3 4 5 6 7 .. ]
+[n E8119 . IDLE_STATE WAIT_FOR_ACK_STATE WAIT_FOR_CAPTURE_STATE CONFIRM_RECEIVED_STATE ACK_TIMEOUT_STATE CAPTURE_SUCCESS_STATE CAPTURE_TIMEOUT_STATE CAPTURE_MISSING_STATE  ]
+[v F8175 `(v ~T0 @X0 0 tf ]
 [v F8177 `(v ~T0 @X0 0 tf ]
-[v F8179 `(v ~T0 @X0 0 tf ]
+[v F8180 `(v ~T0 @X0 0 tf ]
 [v F8182 `(v ~T0 @X0 0 tf ]
-[v F8184 `(v ~T0 @X0 0 tf ]
+[v F8185 `(v ~T0 @X0 0 tf ]
 [v F8187 `(v ~T0 @X0 0 tf ]
-[v F8189 `(v ~T0 @X0 0 tf ]
+[v F8190 `(v ~T0 @X0 0 tf ]
+[v F8192 `(v ~T0 @X0 0 tf ]
 "110 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 110: __asm("INDF0 equ 00h");
 [; <" INDF0 equ 00h ;# ">
@@ -1260,16 +1267,16 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _reply_received `Vuc ~T0 @X0 1 e ]
 "77
 [; ;mcc_generated_files/eusart1.c: 77: void (*EUSART1_RxDefaultInterruptHandler)(void);
-[v _EUSART1_RxDefaultInterruptHandler `*F8142 ~T0 @X0 1 e ]
+[v _EUSART1_RxDefaultInterruptHandler `*F8145 ~T0 @X0 1 e ]
 "79
 [; ;mcc_generated_files/eusart1.c: 79: void (*EUSART1_FramingErrorHandler)(void);
-[v _EUSART1_FramingErrorHandler `*F8144 ~T0 @X0 1 e ]
+[v _EUSART1_FramingErrorHandler `*F8147 ~T0 @X0 1 e ]
 "80
 [; ;mcc_generated_files/eusart1.c: 80: void (*EUSART1_OverrunErrorHandler)(void);
-[v _EUSART1_OverrunErrorHandler `*F8146 ~T0 @X0 1 e ]
+[v _EUSART1_OverrunErrorHandler `*F8149 ~T0 @X0 1 e ]
 "81
 [; ;mcc_generated_files/eusart1.c: 81: void (*EUSART1_ErrorHandler)(void);
-[v _EUSART1_ErrorHandler `*F8148 ~T0 @X0 1 e ]
+[v _EUSART1_ErrorHandler `*F8151 ~T0 @X0 1 e ]
 "87
 [; ;mcc_generated_files/eusart1.c: 87: void EUSART1_Initialize(void)
 [v _EUSART1_Initialize `(v ~T0 @X0 1 ef ]
@@ -1561,121 +1568,196 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _byte `uc ~T0 @X0 1 a ]
 [e = _byte _RC1REG ]
 "204
-[; ;mcc_generated_files/eusart1.c: 204:     if (byte == 0xEE)
-[e $ ! == -> _byte `i -> 238 `i 1046  ]
-"205
-[; ;mcc_generated_files/eusart1.c: 205:     {
+[; ;mcc_generated_files/eusart1.c: 204:     switch (STATE_MACHINE){
+[e $U 1047  ]
 {
+"205
+[; ;mcc_generated_files/eusart1.c: 205:         case WAIT_FOR_ACK_STATE:
+[e :U 1048 ]
 "206
-[; ;mcc_generated_files/eusart1.c: 206:         reply_received = 1;
-[e = _reply_received -> -> 1 `i `uc ]
+[; ;mcc_generated_files/eusart1.c: 206:             if (byte == 0x0B)
+[e $ ! == -> _byte `i -> 11 `i 1049  ]
+"207
+[; ;mcc_generated_files/eusart1.c: 207:             {
+{
 "208
-[; ;mcc_generated_files/eusart1.c: 208:         TMR0_StopTimer();
-[e ( _TMR0_StopTimer ..  ]
+[; ;mcc_generated_files/eusart1.c: 208:                 reply_received = byte;
+[e = _reply_received _byte ]
 "209
-[; ;mcc_generated_files/eusart1.c: 209:         Timeout_Count = 0;
-[e = _Timeout_Count -> -> 0 `i `us ]
+[; ;mcc_generated_files/eusart1.c: 209:                 TMR0_StopTimer();
+[e ( _TMR0_StopTimer ..  ]
 "210
-[; ;mcc_generated_files/eusart1.c: 210:         Timeout_Flag = 0;
-[e = _Timeout_Flag -> -> 0 `i `uc ]
+[; ;mcc_generated_files/eusart1.c: 210:                 Timeout_Count = 0;
+[e = _Timeout_Count -> -> 0 `i `us ]
 "211
-[; ;mcc_generated_files/eusart1.c: 211:     }
-}
-[e :U 1046 ]
+[; ;mcc_generated_files/eusart1.c: 211:                 Timeout_Flag = 0;
+[e = _Timeout_Flag -> -> 0 `i `uc ]
 "212
-[; ;mcc_generated_files/eusart1.c: 212: }
+[; ;mcc_generated_files/eusart1.c: 212:             }
+}
+[e :U 1049 ]
+"213
+[; ;mcc_generated_files/eusart1.c: 213:         break;
+[e $U 1046  ]
+"214
+[; ;mcc_generated_files/eusart1.c: 214:         case WAIT_FOR_CAPTURE_STATE:
+[e :U 1050 ]
+"215
+[; ;mcc_generated_files/eusart1.c: 215:             if (byte == 0x0C)
+[e $ ! == -> _byte `i -> 12 `i 1051  ]
+"216
+[; ;mcc_generated_files/eusart1.c: 216:             {
+{
+"217
+[; ;mcc_generated_files/eusart1.c: 217:                 reply_received = byte;
+[e = _reply_received _byte ]
+"218
+[; ;mcc_generated_files/eusart1.c: 218:                 TMR0_StopTimer();
+[e ( _TMR0_StopTimer ..  ]
+"219
+[; ;mcc_generated_files/eusart1.c: 219:                 Timeout_Count = 0;
+[e = _Timeout_Count -> -> 0 `i `us ]
+"220
+[; ;mcc_generated_files/eusart1.c: 220:                 Timeout_Flag = 0;
+[e = _Timeout_Flag -> -> 0 `i `uc ]
+"221
+[; ;mcc_generated_files/eusart1.c: 221:             }
+}
+[e :U 1051 ]
+"222
+[; ;mcc_generated_files/eusart1.c: 222:             if (byte == 0x1C)
+[e $ ! == -> _byte `i -> 28 `i 1052  ]
+"223
+[; ;mcc_generated_files/eusart1.c: 223:             {
+{
+"224
+[; ;mcc_generated_files/eusart1.c: 224:                 reply_received = byte;
+[e = _reply_received _byte ]
+"225
+[; ;mcc_generated_files/eusart1.c: 225:                 TMR0_StopTimer();
+[e ( _TMR0_StopTimer ..  ]
+"226
+[; ;mcc_generated_files/eusart1.c: 226:                 Timeout_Count = 0;
+[e = _Timeout_Count -> -> 0 `i `us ]
+"227
+[; ;mcc_generated_files/eusart1.c: 227:                 Timeout_Flag = 0;
+[e = _Timeout_Flag -> -> 0 `i `uc ]
+"228
+[; ;mcc_generated_files/eusart1.c: 228:             }
+}
+[e :U 1052 ]
+"229
+[; ;mcc_generated_files/eusart1.c: 229:         break;
+[e $U 1046  ]
+"230
+[; ;mcc_generated_files/eusart1.c: 230:         default:
+[e :U 1053 ]
+"231
+[; ;mcc_generated_files/eusart1.c: 231:         break;
+[e $U 1046  ]
+"233
+[; ;mcc_generated_files/eusart1.c: 233:     }
+}
+[e $U 1046  ]
+[e :U 1047 ]
+[e [\ _STATE_MACHINE , $ . `E8119 1 1048
+ , $ . `E8119 2 1050
+ 1053 ]
+[e :U 1046 ]
+"234
+[; ;mcc_generated_files/eusart1.c: 234: }
 [e :UE 1045 ]
 }
-"214
-[; ;mcc_generated_files/eusart1.c: 214: void EUSART1_DefaultFramingErrorHandler(void){}
+"236
+[; ;mcc_generated_files/eusart1.c: 236: void EUSART1_DefaultFramingErrorHandler(void){}
 [v _EUSART1_DefaultFramingErrorHandler `(v ~T0 @X0 1 ef ]
 {
 [e :U _EUSART1_DefaultFramingErrorHandler ]
 [f ]
-[e :UE 1047 ]
+[e :UE 1054 ]
 }
-"216
-[; ;mcc_generated_files/eusart1.c: 216: void EUSART1_DefaultOverrunErrorHandler(void){
+"238
+[; ;mcc_generated_files/eusart1.c: 238: void EUSART1_DefaultOverrunErrorHandler(void){
 [v _EUSART1_DefaultOverrunErrorHandler `(v ~T0 @X0 1 ef ]
 {
 [e :U _EUSART1_DefaultOverrunErrorHandler ]
 [f ]
-"219
-[; ;mcc_generated_files/eusart1.c: 219:     RC1STAbits.CREN = 0;
+"241
+[; ;mcc_generated_files/eusart1.c: 241:     RC1STAbits.CREN = 0;
 [e = . . _RC1STAbits 0 4 -> -> 0 `i `uc ]
-"220
-[; ;mcc_generated_files/eusart1.c: 220:     RC1STAbits.CREN = 1;
+"242
+[; ;mcc_generated_files/eusart1.c: 242:     RC1STAbits.CREN = 1;
 [e = . . _RC1STAbits 0 4 -> -> 1 `i `uc ]
-"222
-[; ;mcc_generated_files/eusart1.c: 222: }
-[e :UE 1048 ]
+"244
+[; ;mcc_generated_files/eusart1.c: 244: }
+[e :UE 1055 ]
 }
-"224
-[; ;mcc_generated_files/eusart1.c: 224: void EUSART1_DefaultErrorHandler(void){
+"246
+[; ;mcc_generated_files/eusart1.c: 246: void EUSART1_DefaultErrorHandler(void){
 [v _EUSART1_DefaultErrorHandler `(v ~T0 @X0 1 ef ]
 {
 [e :U _EUSART1_DefaultErrorHandler ]
 [f ]
-"225
-[; ;mcc_generated_files/eusart1.c: 225:     EUSART1_RxDataHandler();
+"247
+[; ;mcc_generated_files/eusart1.c: 247:     EUSART1_RxDataHandler();
 [e ( _EUSART1_RxDataHandler ..  ]
-"226
-[; ;mcc_generated_files/eusart1.c: 226: }
-[e :UE 1049 ]
+"248
+[; ;mcc_generated_files/eusart1.c: 248: }
+[e :UE 1056 ]
 }
-"228
-[; ;mcc_generated_files/eusart1.c: 228: void EUSART1_SetFramingErrorHandler(void (* interruptHandler)(void)){
-[v _EUSART1_SetFramingErrorHandler `(v ~T0 @X0 1 ef1`*F8172 ]
+"250
+[; ;mcc_generated_files/eusart1.c: 250: void EUSART1_SetFramingErrorHandler(void (* interruptHandler)(void)){
+[v _EUSART1_SetFramingErrorHandler `(v ~T0 @X0 1 ef1`*F8175 ]
 {
 [e :U _EUSART1_SetFramingErrorHandler ]
-[v _interruptHandler `*F8174 ~T0 @X0 1 r1 ]
+[v _interruptHandler `*F8177 ~T0 @X0 1 r1 ]
 [f ]
-"229
-[; ;mcc_generated_files/eusart1.c: 229:     EUSART1_FramingErrorHandler = interruptHandler;
+"251
+[; ;mcc_generated_files/eusart1.c: 251:     EUSART1_FramingErrorHandler = interruptHandler;
 [e = _EUSART1_FramingErrorHandler _interruptHandler ]
-"230
-[; ;mcc_generated_files/eusart1.c: 230: }
-[e :UE 1050 ]
+"252
+[; ;mcc_generated_files/eusart1.c: 252: }
+[e :UE 1057 ]
 }
-"232
-[; ;mcc_generated_files/eusart1.c: 232: void EUSART1_SetOverrunErrorHandler(void (* interruptHandler)(void)){
-[v _EUSART1_SetOverrunErrorHandler `(v ~T0 @X0 1 ef1`*F8177 ]
+"254
+[; ;mcc_generated_files/eusart1.c: 254: void EUSART1_SetOverrunErrorHandler(void (* interruptHandler)(void)){
+[v _EUSART1_SetOverrunErrorHandler `(v ~T0 @X0 1 ef1`*F8180 ]
 {
 [e :U _EUSART1_SetOverrunErrorHandler ]
-[v _interruptHandler `*F8179 ~T0 @X0 1 r1 ]
+[v _interruptHandler `*F8182 ~T0 @X0 1 r1 ]
 [f ]
-"233
-[; ;mcc_generated_files/eusart1.c: 233:     EUSART1_OverrunErrorHandler = interruptHandler;
+"255
+[; ;mcc_generated_files/eusart1.c: 255:     EUSART1_OverrunErrorHandler = interruptHandler;
 [e = _EUSART1_OverrunErrorHandler _interruptHandler ]
-"234
-[; ;mcc_generated_files/eusart1.c: 234: }
-[e :UE 1051 ]
+"256
+[; ;mcc_generated_files/eusart1.c: 256: }
+[e :UE 1058 ]
 }
-"236
-[; ;mcc_generated_files/eusart1.c: 236: void EUSART1_SetErrorHandler(void (* interruptHandler)(void)){
-[v _EUSART1_SetErrorHandler `(v ~T0 @X0 1 ef1`*F8182 ]
+"258
+[; ;mcc_generated_files/eusart1.c: 258: void EUSART1_SetErrorHandler(void (* interruptHandler)(void)){
+[v _EUSART1_SetErrorHandler `(v ~T0 @X0 1 ef1`*F8185 ]
 {
 [e :U _EUSART1_SetErrorHandler ]
-[v _interruptHandler `*F8184 ~T0 @X0 1 r1 ]
+[v _interruptHandler `*F8187 ~T0 @X0 1 r1 ]
 [f ]
-"237
-[; ;mcc_generated_files/eusart1.c: 237:     EUSART1_ErrorHandler = interruptHandler;
+"259
+[; ;mcc_generated_files/eusart1.c: 259:     EUSART1_ErrorHandler = interruptHandler;
 [e = _EUSART1_ErrorHandler _interruptHandler ]
-"238
-[; ;mcc_generated_files/eusart1.c: 238: }
-[e :UE 1052 ]
+"260
+[; ;mcc_generated_files/eusart1.c: 260: }
+[e :UE 1059 ]
 }
-"241
-[; ;mcc_generated_files/eusart1.c: 241: void EUSART1_SetRxInterruptHandler(void (* interruptHandler)(void)){
-[v _EUSART1_SetRxInterruptHandler `(v ~T0 @X0 1 ef1`*F8187 ]
+"263
+[; ;mcc_generated_files/eusart1.c: 263: void EUSART1_SetRxInterruptHandler(void (* interruptHandler)(void)){
+[v _EUSART1_SetRxInterruptHandler `(v ~T0 @X0 1 ef1`*F8190 ]
 {
 [e :U _EUSART1_SetRxInterruptHandler ]
-[v _interruptHandler `*F8189 ~T0 @X0 1 r1 ]
+[v _interruptHandler `*F8192 ~T0 @X0 1 r1 ]
 [f ]
-"242
-[; ;mcc_generated_files/eusart1.c: 242:     EUSART1_RxDefaultInterruptHandler = interruptHandler;
+"264
+[; ;mcc_generated_files/eusart1.c: 264:     EUSART1_RxDefaultInterruptHandler = interruptHandler;
 [e = _EUSART1_RxDefaultInterruptHandler _interruptHandler ]
-"243
-[; ;mcc_generated_files/eusart1.c: 243: }
-[e :UE 1053 ]
+"265
+[; ;mcc_generated_files/eusart1.c: 265: }
+[e :UE 1060 ]
 }

@@ -13,9 +13,7 @@
             <sourceEncoding>ISO-8859-1</sourceEncoding>
             <make-dep-projects/>
             <sourceRootList>
-                <sourceRootElem>MAX485</sourceRootElem>
-                <sourceRootElem>Callback</sourceRootElem>
-                <sourceRootElem>Support</sourceRootElem>
+                <sourceRootElem>.</sourceRootElem>
             </sourceRootList>
             <confList>
                 <confElem>

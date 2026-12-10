@@ -201,13 +201,35 @@ void EUSART1_Receive_ISR(void)
 void EUSART1_RxDataHandler(void){
     uint8_t byte = RC1REG;
 
-    if (byte == 0xEE)
-    {
-        reply_received = 1;
-
-        TMR0_StopTimer();
-        Timeout_Count = 0;
-        Timeout_Flag = 0;
+    switch (STATE_MACHINE){
+        case WAIT_FOR_ACK_STATE:
+            if (byte == 0x0B)
+            {
+                reply_received = byte;
+                TMR0_StopTimer();
+                Timeout_Count = 0;
+                Timeout_Flag = 0;
+            }
+        break;
+        case WAIT_FOR_CAPTURE_STATE:
+            if (byte == 0x0C)
+            {
+                reply_received = byte;
+                TMR0_StopTimer();
+                Timeout_Count = 0;
+                Timeout_Flag = 0;
+            }
+            if (byte == 0x1C)
+            {
+                reply_received = byte;
+                TMR0_StopTimer();
+                Timeout_Count = 0;
+                Timeout_Flag = 0;
+            }
+        break;        
+        default:
+        break;
+            
     }
 }
 

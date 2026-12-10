@@ -1,8 +1,8 @@
 Version 4.0 HI-TECH Software Intermediate Code
 "23 Support/Support.c
-[; ;Support/Support.c: 23: uint8_t STATE_MACHINE = BTN_INPUT_STATE;
-[c E8062 0 1 2 3 4 5 .. ]
-[n E8062 . BTN_INPUT_STATE WAIT_FOR_REPLY_STATE REPLY_RECEIVED_STATE CONFIRM_RECEIVED_STATE TIMEOUT_STATE LED_WAIT_STATE  ]
+[; ;Support/Support.c: 23: uint8_t STATE_MACHINE = IDLE_STATE;
+[c E8062 0 1 2 3 4 5 6 7 .. ]
+[n E8062 . IDLE_STATE WAIT_FOR_ACK_STATE WAIT_FOR_CAPTURE_STATE CONFIRM_RECEIVED_STATE ACK_TIMEOUT_STATE CAPTURE_SUCCESS_STATE CAPTURE_TIMEOUT_STATE CAPTURE_MISSING_STATE  ]
 "1018 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 1018:     struct {
 [s S53 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -28,23 +28,20 @@ Version 4.0 HI-TECH Software Intermediate Code
 "2068
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 2068: extern volatile TX1STAbits_t TX1STAbits __attribute__((address(0x11E)));
 [v _TX1STAbits `VS107 ~T0 @X0 0 e@286 ]
-"42 Support/../Support/Support.h
-[; ;Support/../Support/Support.h: 42: void start_timeout(uint16_t ms);
-[v _start_timeout `(v ~T0 @X0 0 ef1`us ]
-"64 Support/../mcc_generated_files/tmr0.h
-[; ;Support/../mcc_generated_files/tmr0.h: 64: extern volatile uint16_t Timeout_Count;
+"67 Support/../mcc_generated_files/tmr0.h
+[; ;Support/../mcc_generated_files/tmr0.h: 67: extern volatile uint16_t Timeout_Count;
 [v _Timeout_Count `Vus ~T0 @X0 0 e ]
-"65
-[; ;Support/../mcc_generated_files/tmr0.h: 65: extern volatile uint8_t Timeout_Flag;
+"68
+[; ;Support/../mcc_generated_files/tmr0.h: 68: extern volatile uint8_t Timeout_Flag;
 [v _Timeout_Flag `Vuc ~T0 @X0 0 e ]
-"283
-[; ;Support/../mcc_generated_files/tmr0.h: 283: void TMR0_Reload(void);
+"286
+[; ;Support/../mcc_generated_files/tmr0.h: 286: void TMR0_Reload(void);
 [v _TMR0_Reload `(v ~T0 @X0 0 ef ]
-"140
-[; ;Support/../mcc_generated_files/tmr0.h: 140: void TMR0_StartTimer(void);
+"143
+[; ;Support/../mcc_generated_files/tmr0.h: 143: void TMR0_StartTimer(void);
 [v _TMR0_StartTimer `(v ~T0 @X0 0 ef ]
-"172
-[; ;Support/../mcc_generated_files/tmr0.h: 172: void TMR0_StopTimer(void);
+"175
+[; ;Support/../mcc_generated_files/tmr0.h: 175: void TMR0_StopTimer(void);
 [v _TMR0_StopTimer `(v ~T0 @X0 0 ef ]
 "1142 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 1142:     struct {
@@ -1176,280 +1173,925 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 22545: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
 "23 Support/Support.c
-[; ;Support/Support.c: 23: uint8_t STATE_MACHINE = BTN_INPUT_STATE;
+[; ;Support/Support.c: 23: uint8_t STATE_MACHINE = IDLE_STATE;
 [v _STATE_MACHINE `uc ~T0 @X0 1 e ]
 [i _STATE_MACHINE
 -> . `E8062 0 `uc
 ]
+"24
+[; ;Support/Support.c: 24: uint8_t blink = 0;
+[v _blink `uc ~T0 @X0 1 e ]
+[i _blink
+-> -> 0 `i `uc
+]
 "25
-[; ;Support/Support.c: 25: void send_start_message(void)
-[v _send_start_message `(v ~T0 @X0 1 ef ]
-"26
-[; ;Support/Support.c: 26: {
+[; ;Support/Support.c: 25: uint16_t count = 0;
+[v _count `us ~T0 @X0 1 e ]
+[i _count
+-> -> 0 `i `us
+]
+"28
+[; ;Support/Support.c: 28: void send_rs485_message(MachineState state)
+[v _send_rs485_message `(v ~T0 @X0 1 ef1`E8062 ]
+"29
+[; ;Support/Support.c: 29: {
 {
-[e :U _send_start_message ]
+[e :U _send_rs485_message ]
+"28
+[; ;Support/Support.c: 28: void send_rs485_message(MachineState state)
+[v _state `E8062 ~T0 @X0 1 r1 ]
+"29
+[; ;Support/Support.c: 29: {
 [f ]
-"27
-[; ;Support/Support.c: 27:     do { LATAbits.LATA6 = 1; } while(0);
+"30
+[; ;Support/Support.c: 30:     switch(state)
+[e $U 1028  ]
+"31
+[; ;Support/Support.c: 31:     {
+{
+"32
+[; ;Support/Support.c: 32:         case IDLE_STATE:
 [e :U 1029 ]
+"33
+[; ;Support/Support.c: 33:             do { LATAbits.LATA6 = 1; } while(0);
+[e :U 1032 ]
 {
 [e = . . _LATAbits 0 6 -> -> 1 `i `uc ]
 }
-[e :U 1028 ]
-"28
-[; ;Support/Support.c: 28:     EUSART1_Write('S');
-[e ( _EUSART1_Write (1 -> -> 83 `ui `uc ]
-"29
-[; ;Support/Support.c: 29:     while (!TX1STAbits.TRMT);
-[e $U 1030  ]
 [e :U 1031 ]
-[e :U 1030 ]
-[e $ ! != -> . . _TX1STAbits 0 1 `i -> 0 `i 1031  ]
-[e :U 1032 ]
-"30
-[; ;Support/Support.c: 30:     do { LATAbits.LATA6 = 0; } while(0);
+"34
+[; ;Support/Support.c: 34:             EUSART1_Write(0x0A);
+[e ( _EUSART1_Write (1 -> -> 10 `i `uc ]
+"35
+[; ;Support/Support.c: 35:             while (!TX1STAbits.TRMT);
+[e $U 1033  ]
+[e :U 1034 ]
+[e :U 1033 ]
+[e $ ! != -> . . _TX1STAbits 0 1 `i -> 0 `i 1034  ]
 [e :U 1035 ]
+"36
+[; ;Support/Support.c: 36:             do { LATAbits.LATA6 = 0; } while(0);
+[e :U 1038 ]
 {
 [e = . . _LATAbits 0 6 -> -> 0 `i `uc ]
 }
-[e :U 1034 ]
-"31
-[; ;Support/Support.c: 31:     start_timeout(400);
-[e ( _start_timeout (1 -> -> 400 `i `us ]
-"32
-[; ;Support/Support.c: 32: }
+[e :U 1037 ]
+"37
+[; ;Support/Support.c: 37:         break;
+[e $U 1027  ]
+"38
+[; ;Support/Support.c: 38:         default:
+[e :U 1039 ]
+"39
+[; ;Support/Support.c: 39:         break;
+[e $U 1027  ]
+"40
+[; ;Support/Support.c: 40:     }
+}
+[e $U 1027  ]
+[e :U 1028 ]
+[e [\ -> _state `ui , $ -> . `E8062 0 `ui 1029
+ 1039 ]
+[e :U 1027 ]
+"42
+[; ;Support/Support.c: 42: }
 [e :UE 1026 ]
 }
-"35
-[; ;Support/Support.c: 35: void start_timeout(uint16_t ms)
+"45
+[; ;Support/Support.c: 45: void start_timeout(uint16_t ms)
 [v _start_timeout `(v ~T0 @X0 1 ef1`us ]
-"36
-[; ;Support/Support.c: 36: {
+"46
+[; ;Support/Support.c: 46: {
 {
 [e :U _start_timeout ]
-"35
-[; ;Support/Support.c: 35: void start_timeout(uint16_t ms)
+"45
+[; ;Support/Support.c: 45: void start_timeout(uint16_t ms)
 [v _ms `us ~T0 @X0 1 r1 ]
-"36
-[; ;Support/Support.c: 36: {
+"46
+[; ;Support/Support.c: 46: {
 [f ]
-"37
-[; ;Support/Support.c: 37:     Timeout_Count = ms;
+"47
+[; ;Support/Support.c: 47:     Timeout_Count = ms;
 [e = _Timeout_Count _ms ]
-"38
-[; ;Support/Support.c: 38:     Timeout_Flag = 0;
+"48
+[; ;Support/Support.c: 48:     Timeout_Flag = 0;
 [e = _Timeout_Flag -> -> 0 `i `uc ]
-"39
-[; ;Support/Support.c: 39:     TMR0_Reload();
+"49
+[; ;Support/Support.c: 49:     TMR0_Reload();
 [e ( _TMR0_Reload ..  ]
-"40
-[; ;Support/Support.c: 40:     TMR0_StartTimer();
+"50
+[; ;Support/Support.c: 50:     TMR0_StartTimer();
 [e ( _TMR0_StartTimer ..  ]
-"41
-[; ;Support/Support.c: 41: }
-[e :UE 1036 ]
+"51
+[; ;Support/Support.c: 51: }
+[e :UE 1040 ]
 }
-"43
-[; ;Support/Support.c: 43: void stop_timeout(void)
+"53
+[; ;Support/Support.c: 53: void stop_timeout(void)
 [v _stop_timeout `(v ~T0 @X0 1 ef ]
-"44
-[; ;Support/Support.c: 44: {
+"54
+[; ;Support/Support.c: 54: {
 {
 [e :U _stop_timeout ]
 [f ]
-"45
-[; ;Support/Support.c: 45:     Timeout_Count = 0;
-[e = _Timeout_Count -> -> 0 `i `us ]
-"46
-[; ;Support/Support.c: 46:     Timeout_Flag = 0;
-[e = _Timeout_Flag -> -> 0 `i `uc ]
-"47
-[; ;Support/Support.c: 47:     TMR0_StopTimer();
-[e ( _TMR0_StopTimer ..  ]
-"48
-[; ;Support/Support.c: 48: }
-[e :UE 1037 ]
-}
-"51
-[; ;Support/Support.c: 51: void handle_input_leds(void)
-[v _handle_input_leds `(v ~T0 @X0 1 ef ]
-"52
-[; ;Support/Support.c: 52: {
-{
-[e :U _handle_input_leds ]
-[f ]
-"53
-[; ;Support/Support.c: 53:     do { LATCbits.LATC0 = 0; } while(0);
-[e :U 1041 ]
-{
-[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-}
-[e :U 1040 ]
-"54
-[; ;Support/Support.c: 54:     do { LATCbits.LATC1 = 1; } while(0);
-[e :U 1044 ]
-{
-[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
-}
-[e :U 1043 ]
 "55
-[; ;Support/Support.c: 55:     do { LATCbits.LATC2 = 1; } while(0);
-[e :U 1047 ]
-{
-[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
-}
-[e :U 1046 ]
+[; ;Support/Support.c: 55:     Timeout_Count = 0;
+[e = _Timeout_Count -> -> 0 `i `us ]
 "56
-[; ;Support/Support.c: 56:     do { LATCbits.LATC3 = 1; } while(0);
-[e :U 1050 ]
-{
-[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
-}
-[e :U 1049 ]
+[; ;Support/Support.c: 56:     Timeout_Flag = 0;
+[e = _Timeout_Flag -> -> 0 `i `uc ]
 "57
-[; ;Support/Support.c: 57:     do { LATCbits.LATC4 = 1; } while(0);
-[e :U 1053 ]
-{
-[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
-}
-[e :U 1052 ]
+[; ;Support/Support.c: 57:     TMR0_StopTimer();
+[e ( _TMR0_StopTimer ..  ]
 "58
-[; ;Support/Support.c: 58:     do { LATCbits.LATC5 = 1; } while(0);
-[e :U 1056 ]
-{
-[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+[; ;Support/Support.c: 58: }
+[e :UE 1041 ]
 }
-[e :U 1055 ]
-"59
-[; ;Support/Support.c: 59:     do { LATDbits.LATD3 = 1; } while(0);
-[e :U 1059 ]
-{
-[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
-}
-[e :U 1058 ]
 "60
-[; ;Support/Support.c: 60: }
-[e :UE 1038 ]
-}
+[; ;Support/Support.c: 60: void Update_Display(MachineState state)
+[v _Update_Display `(v ~T0 @X0 1 ef1`E8062 ]
+"61
+[; ;Support/Support.c: 61: {
+{
+[e :U _Update_Display ]
+"60
+[; ;Support/Support.c: 60: void Update_Display(MachineState state)
+[v _state `E8062 ~T0 @X0 1 r1 ]
+"61
+[; ;Support/Support.c: 61: {
+[f ]
+"62
+[; ;Support/Support.c: 62:     switch(state)
+[e $U 1044  ]
 "63
-[; ;Support/Support.c: 63: void handle_reply_leds(void)
-[v _handle_reply_leds `(v ~T0 @X0 1 ef ]
+[; ;Support/Support.c: 63:     {
+{
 "64
-[; ;Support/Support.c: 64: {
-{
-[e :U _handle_reply_leds ]
-[f ]
+[; ;Support/Support.c: 64:         case IDLE_STATE:
+[e :U 1045 ]
 "65
-[; ;Support/Support.c: 65:     do { LATCbits.LATC0 = 0; } while(0);
-[e :U 1063 ]
-{
-[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-}
-[e :U 1062 ]
-"66
-[; ;Support/Support.c: 66:     do { LATCbits.LATC1 = 0; } while(0);
-[e :U 1066 ]
-{
-[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
-}
-[e :U 1065 ]
-"67
-[; ;Support/Support.c: 67:     do { LATCbits.LATC2 = 0; } while(0);
-[e :U 1069 ]
-{
-[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
-}
-[e :U 1068 ]
-"68
-[; ;Support/Support.c: 68:     do { LATCbits.LATC3 = 0; } while(0);
-[e :U 1072 ]
-{
-[e = . . _LATCbits 0 3 -> -> 0 `i `uc ]
-}
-[e :U 1071 ]
-"69
-[; ;Support/Support.c: 69:     do { LATCbits.LATC4 = 1; } while(0);
-[e :U 1075 ]
-{
-[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
-}
-[e :U 1074 ]
-"70
-[; ;Support/Support.c: 70:     do { LATCbits.LATC5 = 1; } while(0);
-[e :U 1078 ]
-{
-[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
-}
-[e :U 1077 ]
-"71
-[; ;Support/Support.c: 71:     do { LATDbits.LATD3 = 1; } while(0);
-[e :U 1081 ]
-{
-[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
-}
-[e :U 1080 ]
-"72
-[; ;Support/Support.c: 72: }
-[e :UE 1060 ]
-}
-"75
-[; ;Support/Support.c: 75: void handle_timeout_leds(void)
-[v _handle_timeout_leds `(v ~T0 @X0 1 ef ]
-"76
-[; ;Support/Support.c: 76: {
-{
-[e :U _handle_timeout_leds ]
-[f ]
-"77
-[; ;Support/Support.c: 77:     do { LATCbits.LATC0 = 0; } while(0);
-[e :U 1085 ]
-{
-[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
-}
-[e :U 1084 ]
-"78
-[; ;Support/Support.c: 78:     do { LATCbits.LATC1 = 0; } while(0);
-[e :U 1088 ]
-{
-[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
-}
-[e :U 1087 ]
-"79
-[; ;Support/Support.c: 79:     do { LATCbits.LATC2 = 0; } while(0);
-[e :U 1091 ]
-{
-[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
-}
-[e :U 1090 ]
-"80
-[; ;Support/Support.c: 80:     do { LATCbits.LATC3 = 0; } while(0);
-[e :U 1094 ]
-{
-[e = . . _LATCbits 0 3 -> -> 0 `i `uc ]
-}
-[e :U 1093 ]
-"81
-[; ;Support/Support.c: 81:     do { LATCbits.LATC4 = 0; } while(0);
-[e :U 1097 ]
+[; ;Support/Support.c: 65:             do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1048 ]
 {
 [e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
 }
-[e :U 1096 ]
-"82
-[; ;Support/Support.c: 82:     do { LATCbits.LATC5 = 1; } while(0);
-[e :U 1100 ]
+[e :U 1047 ]
+"66
+[; ;Support/Support.c: 66:             do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1051 ]
 {
-[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
 }
-[e :U 1099 ]
-"83
-[; ;Support/Support.c: 83:     do { LATDbits.LATD3 = 1; } while(0);
-[e :U 1103 ]
+[e :U 1050 ]
+"67
+[; ;Support/Support.c: 67:             do { LATCbits.LATC1 = 0; } while(0);
+[e :U 1054 ]
+{
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+}
+[e :U 1053 ]
+"68
+[; ;Support/Support.c: 68:             do { LATCbits.LATC2 = 0; } while(0);
+[e :U 1057 ]
+{
+[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
+}
+[e :U 1056 ]
+"69
+[; ;Support/Support.c: 69:             do { LATCbits.LATC3 = 0; } while(0);
+[e :U 1060 ]
+{
+[e = . . _LATCbits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 1059 ]
+"70
+[; ;Support/Support.c: 70:             do { LATDbits.LATD3 = 0; } while(0);
+[e :U 1063 ]
+{
+[e = . . _LATDbits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 1062 ]
+"71
+[; ;Support/Support.c: 71:             do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1066 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1065 ]
+"72
+[; ;Support/Support.c: 72:         break;
+[e $U 1043  ]
+"73
+[; ;Support/Support.c: 73:         case WAIT_FOR_ACK_STATE:
+[e :U 1067 ]
+"74
+[; ;Support/Support.c: 74:             do { LATCbits.LATC4 = 1; } while(0);
+[e :U 1070 ]
+{
+[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
+}
+[e :U 1069 ]
+"75
+[; ;Support/Support.c: 75:             do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1073 ]
+{
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
+}
+[e :U 1072 ]
+"76
+[; ;Support/Support.c: 76:             do { LATCbits.LATC1 = 0; } while(0);
+[e :U 1076 ]
+{
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+}
+[e :U 1075 ]
+"77
+[; ;Support/Support.c: 77:             do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1079 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1078 ]
+"78
+[; ;Support/Support.c: 78:             do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1082 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1081 ]
+"79
+[; ;Support/Support.c: 79:             do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1085 ]
 {
 [e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
 }
-[e :U 1102 ]
+[e :U 1084 ]
+"80
+[; ;Support/Support.c: 80:             do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1088 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1087 ]
+"81
+[; ;Support/Support.c: 81:         break;
+[e $U 1043  ]
+"82
+[; ;Support/Support.c: 82:         case WAIT_FOR_CAPTURE_STATE:
+[e :U 1089 ]
+"83
+[; ;Support/Support.c: 83:             do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1092 ]
+{
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+}
+[e :U 1091 ]
 "84
-[; ;Support/Support.c: 84: }
-[e :UE 1082 ]
+[; ;Support/Support.c: 84:             do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1095 ]
+{
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
+}
+[e :U 1094 ]
+"85
+[; ;Support/Support.c: 85:             do { LATCbits.LATC1 = 1; } while(0);
+[e :U 1098 ]
+{
+[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
+}
+[e :U 1097 ]
+"86
+[; ;Support/Support.c: 86:             do { LATCbits.LATC2 = 0; } while(0);
+[e :U 1101 ]
+{
+[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
+}
+[e :U 1100 ]
+"87
+[; ;Support/Support.c: 87:             do { LATCbits.LATC3 = 0; } while(0);
+[e :U 1104 ]
+{
+[e = . . _LATCbits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 1103 ]
+"88
+[; ;Support/Support.c: 88:             do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1107 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1106 ]
+"89
+[; ;Support/Support.c: 89:             do { LATCbits.LATC0 = 0; } while(0);
+[e :U 1110 ]
+{
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+}
+[e :U 1109 ]
+"90
+[; ;Support/Support.c: 90:         break;
+[e $U 1043  ]
+"91
+[; ;Support/Support.c: 91:         case CONFIRM_RECEIVED_STATE:
+[e :U 1111 ]
+"92
+[; ;Support/Support.c: 92:             do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1114 ]
+{
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+}
+[e :U 1113 ]
+"93
+[; ;Support/Support.c: 93:             do { LATCbits.LATC5 = 1; } while(0);
+[e :U 1117 ]
+{
+[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+}
+[e :U 1116 ]
+"94
+[; ;Support/Support.c: 94:             do { LATCbits.LATC1 = 1; } while(0);
+[e :U 1120 ]
+{
+[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
+}
+[e :U 1119 ]
+"95
+[; ;Support/Support.c: 95:             do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1123 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1122 ]
+"96
+[; ;Support/Support.c: 96:             do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1126 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1125 ]
+"97
+[; ;Support/Support.c: 97:             do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1129 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1128 ]
+"98
+[; ;Support/Support.c: 98:             do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1132 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1131 ]
+"99
+[; ;Support/Support.c: 99:         break;
+[e $U 1043  ]
+"100
+[; ;Support/Support.c: 100:         case ACK_TIMEOUT_STATE:
+[e :U 1133 ]
+"101
+[; ;Support/Support.c: 101:             if (count == 2000){
+[e $ ! == -> _count `ui -> -> 2000 `i `ui 1134  ]
+{
+"102
+[; ;Support/Support.c: 102:                 blink = !blink;
+[e = _blink -> -> ! != -> _blink `i -> 0 `i `i `uc ]
+"103
+[; ;Support/Support.c: 103:                 count = 0;
+[e = _count -> -> 0 `i `us ]
+"104
+[; ;Support/Support.c: 104:             }
+}
+[e :U 1134 ]
+"105
+[; ;Support/Support.c: 105:             if(blink){
+[e $ ! != -> _blink `i -> 0 `i 1135  ]
+{
+"106
+[; ;Support/Support.c: 106:                 do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1138 ]
+{
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+}
+[e :U 1137 ]
+"107
+[; ;Support/Support.c: 107:                 do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1141 ]
+{
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
+}
+[e :U 1140 ]
+"108
+[; ;Support/Support.c: 108:                 do { LATCbits.LATC1 = 0; } while(0);
+[e :U 1144 ]
+{
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+}
+[e :U 1143 ]
+"109
+[; ;Support/Support.c: 109:                 do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1147 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1146 ]
+"110
+[; ;Support/Support.c: 110:                 do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1150 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1149 ]
+"111
+[; ;Support/Support.c: 111:                 do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1153 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1152 ]
+"112
+[; ;Support/Support.c: 112:                 do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1156 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1155 ]
+"114
+[; ;Support/Support.c: 114:                 count++;
+[e ++ _count -> -> 1 `i `us ]
+"115
+[; ;Support/Support.c: 115:             }
+}
+[e :U 1135 ]
+"116
+[; ;Support/Support.c: 116:             if(!blink){
+[e $ ! ! != -> _blink `i -> 0 `i 1157  ]
+{
+"117
+[; ;Support/Support.c: 117:                 do { LATCbits.LATC4 = 1; } while(0);
+[e :U 1160 ]
+{
+[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
+}
+[e :U 1159 ]
+"118
+[; ;Support/Support.c: 118:                 do { LATCbits.LATC5 = 1; } while(0);
+[e :U 1163 ]
+{
+[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+}
+[e :U 1162 ]
+"119
+[; ;Support/Support.c: 119:                 do { LATCbits.LATC1 = 1; } while(0);
+[e :U 1166 ]
+{
+[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
+}
+[e :U 1165 ]
+"120
+[; ;Support/Support.c: 120:                 do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1169 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1168 ]
+"121
+[; ;Support/Support.c: 121:                 do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1172 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1171 ]
+"122
+[; ;Support/Support.c: 122:                 do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1175 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1174 ]
+"123
+[; ;Support/Support.c: 123:                 do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1178 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1177 ]
+"125
+[; ;Support/Support.c: 125:                 count++;
+[e ++ _count -> -> 1 `i `us ]
+"126
+[; ;Support/Support.c: 126:             }
+}
+[e :U 1157 ]
+"127
+[; ;Support/Support.c: 127:         break;
+[e $U 1043  ]
+"128
+[; ;Support/Support.c: 128:         case CAPTURE_SUCCESS_STATE:
+[e :U 1179 ]
+"129
+[; ;Support/Support.c: 129:             do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1182 ]
+{
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+}
+[e :U 1181 ]
+"130
+[; ;Support/Support.c: 130:             do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1185 ]
+{
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
+}
+[e :U 1184 ]
+"131
+[; ;Support/Support.c: 131:             do { LATCbits.LATC1 = 0; } while(0);
+[e :U 1188 ]
+{
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+}
+[e :U 1187 ]
+"132
+[; ;Support/Support.c: 132:             do { LATCbits.LATC2 = 0; } while(0);
+[e :U 1191 ]
+{
+[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
+}
+[e :U 1190 ]
+"133
+[; ;Support/Support.c: 133:             do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1194 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1193 ]
+"134
+[; ;Support/Support.c: 134:             do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1197 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1196 ]
+"135
+[; ;Support/Support.c: 135:             do { LATCbits.LATC0 = 0; } while(0);
+[e :U 1200 ]
+{
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+}
+[e :U 1199 ]
+"136
+[; ;Support/Support.c: 136:         break;
+[e $U 1043  ]
+"137
+[; ;Support/Support.c: 137:         case CAPTURE_TIMEOUT_STATE:
+[e :U 1201 ]
+"138
+[; ;Support/Support.c: 138:             if (count == 2000){
+[e $ ! == -> _count `ui -> -> 2000 `i `ui 1202  ]
+{
+"139
+[; ;Support/Support.c: 139:                 blink = !blink;
+[e = _blink -> -> ! != -> _blink `i -> 0 `i `i `uc ]
+"140
+[; ;Support/Support.c: 140:                 count = 0;
+[e = _count -> -> 0 `i `us ]
+"141
+[; ;Support/Support.c: 141:             }
+}
+[e :U 1202 ]
+"142
+[; ;Support/Support.c: 142:             if(blink){
+[e $ ! != -> _blink `i -> 0 `i 1203  ]
+{
+"143
+[; ;Support/Support.c: 143:                 do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1206 ]
+{
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+}
+[e :U 1205 ]
+"144
+[; ;Support/Support.c: 144:                 do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1209 ]
+{
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
+}
+[e :U 1208 ]
+"145
+[; ;Support/Support.c: 145:                 do { LATCbits.LATC1 = 0; } while(0);
+[e :U 1212 ]
+{
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+}
+[e :U 1211 ]
+"146
+[; ;Support/Support.c: 146:                 do { LATCbits.LATC2 = 0; } while(0);
+[e :U 1215 ]
+{
+[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
+}
+[e :U 1214 ]
+"147
+[; ;Support/Support.c: 147:                 do { LATCbits.LATC3 = 0; } while(0);
+[e :U 1218 ]
+{
+[e = . . _LATCbits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 1217 ]
+"148
+[; ;Support/Support.c: 148:                 do { LATDbits.LATD3 = 0; } while(0);
+[e :U 1221 ]
+{
+[e = . . _LATDbits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 1220 ]
+"149
+[; ;Support/Support.c: 149:                 do { LATCbits.LATC0 = 0; } while(0);
+[e :U 1224 ]
+{
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+}
+[e :U 1223 ]
+"151
+[; ;Support/Support.c: 151:                 count++;
+[e ++ _count -> -> 1 `i `us ]
+"152
+[; ;Support/Support.c: 152:             }
+}
+[e :U 1203 ]
+"153
+[; ;Support/Support.c: 153:             if(!blink){
+[e $ ! ! != -> _blink `i -> 0 `i 1225  ]
+{
+"154
+[; ;Support/Support.c: 154:                 do { LATCbits.LATC4 = 1; } while(0);
+[e :U 1228 ]
+{
+[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
+}
+[e :U 1227 ]
+"155
+[; ;Support/Support.c: 155:                 do { LATCbits.LATC5 = 1; } while(0);
+[e :U 1231 ]
+{
+[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+}
+[e :U 1230 ]
+"156
+[; ;Support/Support.c: 156:                 do { LATCbits.LATC1 = 1; } while(0);
+[e :U 1234 ]
+{
+[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
+}
+[e :U 1233 ]
+"157
+[; ;Support/Support.c: 157:                 do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1237 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1236 ]
+"158
+[; ;Support/Support.c: 158:                 do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1240 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1239 ]
+"159
+[; ;Support/Support.c: 159:                 do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1243 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1242 ]
+"160
+[; ;Support/Support.c: 160:                 do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1246 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1245 ]
+"162
+[; ;Support/Support.c: 162:                 count++;
+[e ++ _count -> -> 1 `i `us ]
+"163
+[; ;Support/Support.c: 163:             }
+}
+[e :U 1225 ]
+"165
+[; ;Support/Support.c: 165:         break;
+[e $U 1043  ]
+"166
+[; ;Support/Support.c: 166:         case CAPTURE_MISSING_STATE:
+[e :U 1247 ]
+"167
+[; ;Support/Support.c: 167:             if (count == 2000){
+[e $ ! == -> _count `ui -> -> 2000 `i `ui 1248  ]
+{
+"168
+[; ;Support/Support.c: 168:                 blink = !blink;
+[e = _blink -> -> ! != -> _blink `i -> 0 `i `i `uc ]
+"169
+[; ;Support/Support.c: 169:                 count = 0;
+[e = _count -> -> 0 `i `us ]
+"170
+[; ;Support/Support.c: 170:             }
+}
+[e :U 1248 ]
+"171
+[; ;Support/Support.c: 171:             if(blink){
+[e $ ! != -> _blink `i -> 0 `i 1249  ]
+{
+"172
+[; ;Support/Support.c: 172:                 do { LATCbits.LATC4 = 0; } while(0);
+[e :U 1252 ]
+{
+[e = . . _LATCbits 0 4 -> -> 0 `i `uc ]
+}
+[e :U 1251 ]
+"173
+[; ;Support/Support.c: 173:                 do { LATCbits.LATC5 = 0; } while(0);
+[e :U 1255 ]
+{
+[e = . . _LATCbits 0 5 -> -> 0 `i `uc ]
+}
+[e :U 1254 ]
+"174
+[; ;Support/Support.c: 174:                 do { LATCbits.LATC1 = 0; } while(0);
+[e :U 1258 ]
+{
+[e = . . _LATCbits 0 1 -> -> 0 `i `uc ]
+}
+[e :U 1257 ]
+"175
+[; ;Support/Support.c: 175:                 do { LATCbits.LATC2 = 0; } while(0);
+[e :U 1261 ]
+{
+[e = . . _LATCbits 0 2 -> -> 0 `i `uc ]
+}
+[e :U 1260 ]
+"176
+[; ;Support/Support.c: 176:                 do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1264 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1263 ]
+"177
+[; ;Support/Support.c: 177:                 do { LATDbits.LATD3 = 0; } while(0);
+[e :U 1267 ]
+{
+[e = . . _LATDbits 0 3 -> -> 0 `i `uc ]
+}
+[e :U 1266 ]
+"178
+[; ;Support/Support.c: 178:                 do { LATCbits.LATC0 = 0; } while(0);
+[e :U 1270 ]
+{
+[e = . . _LATCbits 0 0 -> -> 0 `i `uc ]
+}
+[e :U 1269 ]
+"180
+[; ;Support/Support.c: 180:                 count++;
+[e ++ _count -> -> 1 `i `us ]
+"181
+[; ;Support/Support.c: 181:             }
+}
+[e :U 1249 ]
+"182
+[; ;Support/Support.c: 182:             if(!blink){
+[e $ ! ! != -> _blink `i -> 0 `i 1271  ]
+{
+"183
+[; ;Support/Support.c: 183:                 do { LATCbits.LATC4 = 1; } while(0);
+[e :U 1274 ]
+{
+[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
+}
+[e :U 1273 ]
+"184
+[; ;Support/Support.c: 184:                 do { LATCbits.LATC5 = 1; } while(0);
+[e :U 1277 ]
+{
+[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+}
+[e :U 1276 ]
+"185
+[; ;Support/Support.c: 185:                 do { LATCbits.LATC1 = 1; } while(0);
+[e :U 1280 ]
+{
+[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
+}
+[e :U 1279 ]
+"186
+[; ;Support/Support.c: 186:                 do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1283 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1282 ]
+"187
+[; ;Support/Support.c: 187:                 do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1286 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1285 ]
+"188
+[; ;Support/Support.c: 188:                 do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1289 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1288 ]
+"189
+[; ;Support/Support.c: 189:                 do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1292 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1291 ]
+"191
+[; ;Support/Support.c: 191:                 count++;
+[e ++ _count -> -> 1 `i `us ]
+"192
+[; ;Support/Support.c: 192:             }
+}
+[e :U 1271 ]
+"194
+[; ;Support/Support.c: 194:         break;
+[e $U 1043  ]
+"195
+[; ;Support/Support.c: 195:         default:
+[e :U 1293 ]
+"196
+[; ;Support/Support.c: 196:             do { LATCbits.LATC4 = 1; } while(0);
+[e :U 1296 ]
+{
+[e = . . _LATCbits 0 4 -> -> 1 `i `uc ]
+}
+[e :U 1295 ]
+"197
+[; ;Support/Support.c: 197:             do { LATCbits.LATC5 = 1; } while(0);
+[e :U 1299 ]
+{
+[e = . . _LATCbits 0 5 -> -> 1 `i `uc ]
+}
+[e :U 1298 ]
+"198
+[; ;Support/Support.c: 198:             do { LATCbits.LATC1 = 1; } while(0);
+[e :U 1302 ]
+{
+[e = . . _LATCbits 0 1 -> -> 1 `i `uc ]
+}
+[e :U 1301 ]
+"199
+[; ;Support/Support.c: 199:             do { LATCbits.LATC2 = 1; } while(0);
+[e :U 1305 ]
+{
+[e = . . _LATCbits 0 2 -> -> 1 `i `uc ]
+}
+[e :U 1304 ]
+"200
+[; ;Support/Support.c: 200:             do { LATCbits.LATC3 = 1; } while(0);
+[e :U 1308 ]
+{
+[e = . . _LATCbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1307 ]
+"201
+[; ;Support/Support.c: 201:             do { LATDbits.LATD3 = 1; } while(0);
+[e :U 1311 ]
+{
+[e = . . _LATDbits 0 3 -> -> 1 `i `uc ]
+}
+[e :U 1310 ]
+"202
+[; ;Support/Support.c: 202:             do { LATCbits.LATC0 = 1; } while(0);
+[e :U 1314 ]
+{
+[e = . . _LATCbits 0 0 -> -> 1 `i `uc ]
+}
+[e :U 1313 ]
+"203
+[; ;Support/Support.c: 203:         break;
+[e $U 1043  ]
+"204
+[; ;Support/Support.c: 204:     }
+}
+[e $U 1043  ]
+[e :U 1044 ]
+[e [\ -> _state `ui , $ -> . `E8062 0 `ui 1045
+ , $ -> . `E8062 1 `ui 1067
+ , $ -> . `E8062 2 `ui 1089
+ , $ -> . `E8062 3 `ui 1111
+ , $ -> . `E8062 4 `ui 1133
+ , $ -> . `E8062 5 `ui 1179
+ , $ -> . `E8062 6 `ui 1201
+ , $ -> . `E8062 7 `ui 1247
+ 1293 ]
+[e :U 1043 ]
+"205
+[; ;Support/Support.c: 205: }
+[e :UE 1042 ]
 }

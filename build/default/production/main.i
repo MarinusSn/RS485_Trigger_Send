@@ -13477,28 +13477,28 @@ char *tempnam(const char *, const char *);
 # 55 "./mcc_generated_files/mcc.h" 2
 
 # 1 "./mcc_generated_files/tmr0.h" 1
-# 64 "./mcc_generated_files/tmr0.h"
+# 67 "./mcc_generated_files/tmr0.h"
 extern volatile uint16_t Timeout_Count;
 extern volatile uint8_t Timeout_Flag;
-# 111 "./mcc_generated_files/tmr0.h"
+# 114 "./mcc_generated_files/tmr0.h"
 void TMR0_Initialize(void);
-# 140 "./mcc_generated_files/tmr0.h"
+# 143 "./mcc_generated_files/tmr0.h"
 void TMR0_StartTimer(void);
-# 172 "./mcc_generated_files/tmr0.h"
+# 175 "./mcc_generated_files/tmr0.h"
 void TMR0_StopTimer(void);
-# 208 "./mcc_generated_files/tmr0.h"
+# 211 "./mcc_generated_files/tmr0.h"
 uint16_t TMR0_ReadTimer(void);
-# 247 "./mcc_generated_files/tmr0.h"
+# 250 "./mcc_generated_files/tmr0.h"
 void TMR0_WriteTimer(uint16_t timerVal);
-# 283 "./mcc_generated_files/tmr0.h"
+# 286 "./mcc_generated_files/tmr0.h"
 void TMR0_Reload(void);
-# 301 "./mcc_generated_files/tmr0.h"
+# 304 "./mcc_generated_files/tmr0.h"
 void TMR0_ISR(void);
-# 320 "./mcc_generated_files/tmr0.h"
+# 323 "./mcc_generated_files/tmr0.h"
  void TMR0_SetInterruptHandler(void (* InterruptHandler)(void));
-# 338 "./mcc_generated_files/tmr0.h"
+# 341 "./mcc_generated_files/tmr0.h"
 extern void (*TMR0_InterruptHandler)(void);
-# 356 "./mcc_generated_files/tmr0.h"
+# 359 "./mcc_generated_files/tmr0.h"
 void TMR0_DefaultInterruptHandler(void);
 # 56 "./mcc_generated_files/mcc.h" 2
 
@@ -13563,24 +13563,24 @@ void PMD_Initialize(void);
 
 # 1 "./Support/Support.h" 1
 # 29 "./Support/Support.h"
-enum{
-    BTN_INPUT_STATE,
-    WAIT_FOR_REPLY_STATE,
-    REPLY_RECEIVED_STATE,
+typedef enum{
+    IDLE_STATE,
+    WAIT_FOR_ACK_STATE,
+    WAIT_FOR_CAPTURE_STATE,
     CONFIRM_RECEIVED_STATE,
-    TIMEOUT_STATE,
-    LED_WAIT_STATE
-};
+    ACK_TIMEOUT_STATE,
+    CAPTURE_SUCCESS_STATE,
+    CAPTURE_TIMEOUT_STATE,
+    CAPTURE_MISSING_STATE
+}MachineState ;
 
 extern uint8_t STATE_MACHINE;
 
 
-void send_start_message(void);
+void send_rs485_message(MachineState state);
 void start_timeout(uint16_t ms);
 void stop_timeout(void);
-void handle_input_leds(void);
-void handle_reply_leds(void);
-void handle_timeout_leds(void);
+void Update_Display(MachineState state);
 # 45 "main.c" 2
 
 
@@ -13613,51 +13613,106 @@ void main(void)
     {
         switch (STATE_MACHINE)
         {
-            case BTN_INPUT_STATE:
-                handle_input_leds();
+            case IDLE_STATE:
+                Update_Display(IDLE_STATE);
                 if (PORTEbits.RE1)
                 {
-                    send_start_message();
-                    STATE_MACHINE = WAIT_FOR_REPLY_STATE;
+                    send_rs485_message(IDLE_STATE);
+                    start_timeout(100);
+                    STATE_MACHINE = WAIT_FOR_ACK_STATE;
                 }
                 break;
 
-            case WAIT_FOR_REPLY_STATE:
-
-                if (reply_received)
+            case WAIT_FOR_ACK_STATE:
+                Update_Display(WAIT_FOR_ACK_STATE);
+                if (reply_received == 0x0B)
                 {
-                    STATE_MACHINE = REPLY_RECEIVED_STATE;
                     reply_received = 0;
+                    start_timeout(500);
+                    STATE_MACHINE = WAIT_FOR_CAPTURE_STATE;
                 }
                 else if (Timeout_Flag)
                 {
-                    STATE_MACHINE = TIMEOUT_STATE;
                     Timeout_Flag = 0;
+                    STATE_MACHINE = ACK_TIMEOUT_STATE;
                 }
                 break;
 
-            case REPLY_RECEIVED_STATE:
-                handle_reply_leds();
-                start_timeout(200);
-                STATE_MACHINE = LED_WAIT_STATE;
-                break;
-
-            case TIMEOUT_STATE:
-                handle_timeout_leds();
-                start_timeout(200);
-                STATE_MACHINE = LED_WAIT_STATE;
-                break;
-
-            case LED_WAIT_STATE:
-                if (Timeout_Flag)
+            case WAIT_FOR_CAPTURE_STATE:
+                Update_Display(WAIT_FOR_CAPTURE_STATE);
+                if (reply_received == 0x0C)
+                {
+                    reply_received = 0;
+                    STATE_MACHINE = CAPTURE_SUCCESS_STATE;
+                    stop_timeout();
+                }
+                else if (reply_received == 0x1C)
+                {
+                    reply_received = 0;
+                    STATE_MACHINE = CAPTURE_TIMEOUT_STATE;
+                    stop_timeout();
+                }
+                else if (Timeout_Flag)
                 {
                     Timeout_Flag = 0;
-                    STATE_MACHINE = BTN_INPUT_STATE;
+                    STATE_MACHINE = CAPTURE_MISSING_STATE;
+                }
+                break;
+
+            case ACK_TIMEOUT_STATE:
+                Update_Display(ACK_TIMEOUT_STATE);
+                if (PORTEbits.RE1)
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(20);
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(PORTEbits.RE1);
+                    STATE_MACHINE = IDLE_STATE;
+                }
+                break;
+
+            case CAPTURE_SUCCESS_STATE:
+                Update_Display(CAPTURE_SUCCESS_STATE);
+                if (PORTEbits.RE1)
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(20);
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(PORTEbits.RE1);
+                    STATE_MACHINE = IDLE_STATE;
+                }
+                break;
+
+            case CAPTURE_TIMEOUT_STATE:
+                Update_Display(CAPTURE_TIMEOUT_STATE);
+                if (PORTEbits.RE1)
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(20);
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(PORTEbits.RE1);
+                    STATE_MACHINE = IDLE_STATE;
+                }
+                break;
+
+            case CAPTURE_MISSING_STATE:
+                Update_Display(CAPTURE_MISSING_STATE);
+                if (PORTEbits.RE1)
+                {
+                    Update_Display(IDLE_STATE);
+                    start_timeout(20);
+                    while(!Timeout_Flag);
+                    Timeout_Flag = 0;
+                    while(PORTEbits.RE1);
+                    STATE_MACHINE = IDLE_STATE;
                 }
                 break;
 
             default:
-                STATE_MACHINE = BTN_INPUT_STATE;
+                STATE_MACHINE = IDLE_STATE;
                 break;
         }
 

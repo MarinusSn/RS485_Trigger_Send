@@ -23,8 +23,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "9280
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 9280: extern volatile PIR0bits_t PIR0bits __attribute__((address(0x70C)));
 [v _PIR0bits `VS428 ~T0 @X0 0 e@1804 ]
-"301 mcc_generated_files/tmr0.h
-[; ;mcc_generated_files/tmr0.h: 301: void TMR0_ISR(void);
+"304 mcc_generated_files/tmr0.h
+[; ;mcc_generated_files/tmr0.h: 304: void TMR0_ISR(void);
 [v _TMR0_ISR `(v ~T0 @X0 0 ef ]
 "419 C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h
 [; ;C:\Program Files\Microchip\xc8\v2.46\pic\include\proc\pic16f15376.h: 419:     struct {

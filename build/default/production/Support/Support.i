@@ -13462,24 +13462,24 @@ char *tempnam(const char *, const char *);
 
 
 
-enum{
-    BTN_INPUT_STATE,
-    WAIT_FOR_REPLY_STATE,
-    REPLY_RECEIVED_STATE,
+typedef enum{
+    IDLE_STATE,
+    WAIT_FOR_ACK_STATE,
+    WAIT_FOR_CAPTURE_STATE,
     CONFIRM_RECEIVED_STATE,
-    TIMEOUT_STATE,
-    LED_WAIT_STATE
-};
+    ACK_TIMEOUT_STATE,
+    CAPTURE_SUCCESS_STATE,
+    CAPTURE_TIMEOUT_STATE,
+    CAPTURE_MISSING_STATE
+}MachineState ;
 
 extern uint8_t STATE_MACHINE;
 
 
-void send_start_message(void);
+void send_rs485_message(MachineState state);
 void start_timeout(uint16_t ms);
 void stop_timeout(void);
-void handle_input_leds(void);
-void handle_reply_leds(void);
-void handle_timeout_leds(void);
+void Update_Display(MachineState state);
 # 13 "Support/Support.c" 2
 
 # 1 "Support/../mcc_generated_files/pin_manager.h" 1
@@ -13490,28 +13490,28 @@ void PIN_MANAGER_IOC(void);
 # 14 "Support/Support.c" 2
 
 # 1 "Support/../mcc_generated_files/tmr0.h" 1
-# 64 "Support/../mcc_generated_files/tmr0.h"
+# 67 "Support/../mcc_generated_files/tmr0.h"
 extern volatile uint16_t Timeout_Count;
 extern volatile uint8_t Timeout_Flag;
-# 111 "Support/../mcc_generated_files/tmr0.h"
+# 114 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_Initialize(void);
-# 140 "Support/../mcc_generated_files/tmr0.h"
+# 143 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_StartTimer(void);
-# 172 "Support/../mcc_generated_files/tmr0.h"
+# 175 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_StopTimer(void);
-# 208 "Support/../mcc_generated_files/tmr0.h"
+# 211 "Support/../mcc_generated_files/tmr0.h"
 uint16_t TMR0_ReadTimer(void);
-# 247 "Support/../mcc_generated_files/tmr0.h"
+# 250 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_WriteTimer(uint16_t timerVal);
-# 283 "Support/../mcc_generated_files/tmr0.h"
+# 286 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_Reload(void);
-# 301 "Support/../mcc_generated_files/tmr0.h"
+# 304 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_ISR(void);
-# 320 "Support/../mcc_generated_files/tmr0.h"
+# 323 "Support/../mcc_generated_files/tmr0.h"
  void TMR0_SetInterruptHandler(void (* InterruptHandler)(void));
-# 338 "Support/../mcc_generated_files/tmr0.h"
+# 341 "Support/../mcc_generated_files/tmr0.h"
 extern void (*TMR0_InterruptHandler)(void);
-# 356 "Support/../mcc_generated_files/tmr0.h"
+# 359 "Support/../mcc_generated_files/tmr0.h"
 void TMR0_DefaultInterruptHandler(void);
 # 15 "Support/Support.c" 2
 
@@ -13573,15 +13573,25 @@ void EUSART1_SetRxInterruptHandler(void (* interruptHandler)(void));
 
 
 
-uint8_t STATE_MACHINE = BTN_INPUT_STATE;
+uint8_t STATE_MACHINE = IDLE_STATE;
+uint8_t blink = 0;
+uint16_t count = 0;
 
-void send_start_message(void)
+
+void send_rs485_message(MachineState state)
 {
-    do { LATAbits.LATA6 = 1; } while(0);
-    EUSART1_Write('S');
-    while (!TX1STAbits.TRMT);
-    do { LATAbits.LATA6 = 0; } while(0);
-    start_timeout(400);
+    switch(state)
+    {
+        case IDLE_STATE:
+            do { LATAbits.LATA6 = 1; } while(0);
+            EUSART1_Write(0x0A);
+            while (!TX1STAbits.TRMT);
+            do { LATAbits.LATA6 = 0; } while(0);
+        break;
+        default:
+        break;
+    }
+
 }
 
 
@@ -13600,38 +13610,149 @@ void stop_timeout(void)
     TMR0_StopTimer();
 }
 
-
-void handle_input_leds(void)
+void Update_Display(MachineState state)
 {
-    do { LATCbits.LATC0 = 0; } while(0);
-    do { LATCbits.LATC1 = 1; } while(0);
-    do { LATCbits.LATC2 = 1; } while(0);
-    do { LATCbits.LATC3 = 1; } while(0);
-    do { LATCbits.LATC4 = 1; } while(0);
-    do { LATCbits.LATC5 = 1; } while(0);
-    do { LATDbits.LATD3 = 1; } while(0);
-}
+    switch(state)
+    {
+        case IDLE_STATE:
+            do { LATCbits.LATC4 = 0; } while(0);
+            do { LATCbits.LATC5 = 0; } while(0);
+            do { LATCbits.LATC1 = 0; } while(0);
+            do { LATCbits.LATC2 = 0; } while(0);
+            do { LATCbits.LATC3 = 0; } while(0);
+            do { LATDbits.LATD3 = 0; } while(0);
+            do { LATCbits.LATC0 = 1; } while(0);
+        break;
+        case WAIT_FOR_ACK_STATE:
+            do { LATCbits.LATC4 = 1; } while(0);
+            do { LATCbits.LATC5 = 0; } while(0);
+            do { LATCbits.LATC1 = 0; } while(0);
+            do { LATCbits.LATC2 = 1; } while(0);
+            do { LATCbits.LATC3 = 1; } while(0);
+            do { LATDbits.LATD3 = 1; } while(0);
+            do { LATCbits.LATC0 = 1; } while(0);
+        break;
+        case WAIT_FOR_CAPTURE_STATE:
+            do { LATCbits.LATC4 = 0; } while(0);
+            do { LATCbits.LATC5 = 0; } while(0);
+            do { LATCbits.LATC1 = 1; } while(0);
+            do { LATCbits.LATC2 = 0; } while(0);
+            do { LATCbits.LATC3 = 0; } while(0);
+            do { LATDbits.LATD3 = 1; } while(0);
+            do { LATCbits.LATC0 = 0; } while(0);
+        break;
+        case CONFIRM_RECEIVED_STATE:
+            do { LATCbits.LATC4 = 0; } while(0);
+            do { LATCbits.LATC5 = 1; } while(0);
+            do { LATCbits.LATC1 = 1; } while(0);
+            do { LATCbits.LATC2 = 1; } while(0);
+            do { LATCbits.LATC3 = 1; } while(0);
+            do { LATDbits.LATD3 = 1; } while(0);
+            do { LATCbits.LATC0 = 1; } while(0);
+        break;
+        case ACK_TIMEOUT_STATE:
+            if (count == 2000){
+                blink = !blink;
+                count = 0;
+            }
+            if(blink){
+                do { LATCbits.LATC4 = 0; } while(0);
+                do { LATCbits.LATC5 = 0; } while(0);
+                do { LATCbits.LATC1 = 0; } while(0);
+                do { LATCbits.LATC2 = 1; } while(0);
+                do { LATCbits.LATC3 = 1; } while(0);
+                do { LATDbits.LATD3 = 1; } while(0);
+                do { LATCbits.LATC0 = 1; } while(0);
 
+                count++;
+            }
+            if(!blink){
+                do { LATCbits.LATC4 = 1; } while(0);
+                do { LATCbits.LATC5 = 1; } while(0);
+                do { LATCbits.LATC1 = 1; } while(0);
+                do { LATCbits.LATC2 = 1; } while(0);
+                do { LATCbits.LATC3 = 1; } while(0);
+                do { LATDbits.LATD3 = 1; } while(0);
+                do { LATCbits.LATC0 = 1; } while(0);
 
-void handle_reply_leds(void)
-{
-    do { LATCbits.LATC0 = 0; } while(0);
-    do { LATCbits.LATC1 = 0; } while(0);
-    do { LATCbits.LATC2 = 0; } while(0);
-    do { LATCbits.LATC3 = 0; } while(0);
-    do { LATCbits.LATC4 = 1; } while(0);
-    do { LATCbits.LATC5 = 1; } while(0);
-    do { LATDbits.LATD3 = 1; } while(0);
-}
+                count++;
+            }
+        break;
+        case CAPTURE_SUCCESS_STATE:
+            do { LATCbits.LATC4 = 0; } while(0);
+            do { LATCbits.LATC5 = 0; } while(0);
+            do { LATCbits.LATC1 = 0; } while(0);
+            do { LATCbits.LATC2 = 0; } while(0);
+            do { LATCbits.LATC3 = 1; } while(0);
+            do { LATDbits.LATD3 = 1; } while(0);
+            do { LATCbits.LATC0 = 0; } while(0);
+        break;
+        case CAPTURE_TIMEOUT_STATE:
+            if (count == 2000){
+                blink = !blink;
+                count = 0;
+            }
+            if(blink){
+                do { LATCbits.LATC4 = 0; } while(0);
+                do { LATCbits.LATC5 = 0; } while(0);
+                do { LATCbits.LATC1 = 0; } while(0);
+                do { LATCbits.LATC2 = 0; } while(0);
+                do { LATCbits.LATC3 = 0; } while(0);
+                do { LATDbits.LATD3 = 0; } while(0);
+                do { LATCbits.LATC0 = 0; } while(0);
 
+                count++;
+            }
+            if(!blink){
+                do { LATCbits.LATC4 = 1; } while(0);
+                do { LATCbits.LATC5 = 1; } while(0);
+                do { LATCbits.LATC1 = 1; } while(0);
+                do { LATCbits.LATC2 = 1; } while(0);
+                do { LATCbits.LATC3 = 1; } while(0);
+                do { LATDbits.LATD3 = 1; } while(0);
+                do { LATCbits.LATC0 = 1; } while(0);
 
-void handle_timeout_leds(void)
-{
-    do { LATCbits.LATC0 = 0; } while(0);
-    do { LATCbits.LATC1 = 0; } while(0);
-    do { LATCbits.LATC2 = 0; } while(0);
-    do { LATCbits.LATC3 = 0; } while(0);
-    do { LATCbits.LATC4 = 0; } while(0);
-    do { LATCbits.LATC5 = 1; } while(0);
-    do { LATDbits.LATD3 = 1; } while(0);
+                count++;
+            }
+
+        break;
+        case CAPTURE_MISSING_STATE:
+            if (count == 2000){
+                blink = !blink;
+                count = 0;
+            }
+            if(blink){
+                do { LATCbits.LATC4 = 0; } while(0);
+                do { LATCbits.LATC5 = 0; } while(0);
+                do { LATCbits.LATC1 = 0; } while(0);
+                do { LATCbits.LATC2 = 0; } while(0);
+                do { LATCbits.LATC3 = 1; } while(0);
+                do { LATDbits.LATD3 = 0; } while(0);
+                do { LATCbits.LATC0 = 0; } while(0);
+
+                count++;
+            }
+            if(!blink){
+                do { LATCbits.LATC4 = 1; } while(0);
+                do { LATCbits.LATC5 = 1; } while(0);
+                do { LATCbits.LATC1 = 1; } while(0);
+                do { LATCbits.LATC2 = 1; } while(0);
+                do { LATCbits.LATC3 = 1; } while(0);
+                do { LATDbits.LATD3 = 1; } while(0);
+                do { LATCbits.LATC0 = 1; } while(0);
+
+                count++;
+            }
+
+        break;
+        default:
+            do { LATCbits.LATC4 = 1; } while(0);
+            do { LATCbits.LATC5 = 1; } while(0);
+            do { LATCbits.LATC1 = 1; } while(0);
+            do { LATCbits.LATC2 = 1; } while(0);
+            do { LATCbits.LATC3 = 1; } while(0);
+            do { LATDbits.LATD3 = 1; } while(0);
+            do { LATCbits.LATC0 = 1; } while(0);
+        break;
+    }
 }

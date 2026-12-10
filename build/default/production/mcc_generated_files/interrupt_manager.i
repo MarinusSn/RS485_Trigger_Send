@@ -13478,28 +13478,28 @@ char *tempnam(const char *, const char *);
 
 
 # 1 "mcc_generated_files/tmr0.h" 1
-# 64 "mcc_generated_files/tmr0.h"
+# 67 "mcc_generated_files/tmr0.h"
 extern volatile uint16_t Timeout_Count;
 extern volatile uint8_t Timeout_Flag;
-# 111 "mcc_generated_files/tmr0.h"
+# 114 "mcc_generated_files/tmr0.h"
 void TMR0_Initialize(void);
-# 140 "mcc_generated_files/tmr0.h"
+# 143 "mcc_generated_files/tmr0.h"
 void TMR0_StartTimer(void);
-# 172 "mcc_generated_files/tmr0.h"
+# 175 "mcc_generated_files/tmr0.h"
 void TMR0_StopTimer(void);
-# 208 "mcc_generated_files/tmr0.h"
+# 211 "mcc_generated_files/tmr0.h"
 uint16_t TMR0_ReadTimer(void);
-# 247 "mcc_generated_files/tmr0.h"
+# 250 "mcc_generated_files/tmr0.h"
 void TMR0_WriteTimer(uint16_t timerVal);
-# 283 "mcc_generated_files/tmr0.h"
+# 286 "mcc_generated_files/tmr0.h"
 void TMR0_Reload(void);
-# 301 "mcc_generated_files/tmr0.h"
+# 304 "mcc_generated_files/tmr0.h"
 void TMR0_ISR(void);
-# 320 "mcc_generated_files/tmr0.h"
+# 323 "mcc_generated_files/tmr0.h"
  void TMR0_SetInterruptHandler(void (* InterruptHandler)(void));
-# 338 "mcc_generated_files/tmr0.h"
+# 341 "mcc_generated_files/tmr0.h"
 extern void (*TMR0_InterruptHandler)(void);
-# 356 "mcc_generated_files/tmr0.h"
+# 359 "mcc_generated_files/tmr0.h"
 void TMR0_DefaultInterruptHandler(void);
 # 56 "mcc_generated_files/mcc.h" 2
 
